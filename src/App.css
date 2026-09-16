@@ -1,17 +1,37 @@
 @import "~slick-carousel/slick/slick.css";
 @import "~slick-carousel/slick/slick-theme.css";
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&family=Inter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;700&family=IBM+Plex+Sans:wght@600;700&display=swap');
 
+/* Every colour is picked for the pairs it appears in, not on its own. The ratios
+   in the comments are WCAG contrast against --bg unless stated otherwise. */
 :root {
-  --background-color: #1c1c1c;
-  --font-color: #fafafa;
-  --primary-color: #007bff;
-  --secondary-color: #d2b48c;
+  /* Neutrals */
+  --bg: #16181C;
+  --surface: #1F2227;       /* raised: cards, tooltips */
+  --line: #2E333B;          /* hairlines, and the raised hover of a card */
+  --ink: #F2F4F7;           /* body text, 16.1:1 */
+  --ink-muted: #A9B0BA;     /* secondary text, 8.1:1 */
+
+  /* Accent: links, labels, icons. 4.8:1 on --bg but only 4.3:1 on --surface,
+     so as TEXT it only ever sits on --bg. */
+  --primary: #3B82F6;
+
+  /* Primary button. The fill is 2.0:1 against --bg, below the 3:1 a component
+     needs to be told apart, so the border is what carries that: 4.5:1. */
+  --cta: #1E40AF;
+  --on-cta: #F2F4F7;        /* 7.9:1 on --cta */
+  --cta-border: #667DC9;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-accent: 'IBM Plex Sans', system-ui, sans-serif;
+
   --font-size-small: 1rem;
   --font-size-medium: 1.5rem;
   --font-size-h3: 2rem;
   --font-size-h2: 3rem;
-  --font-size-h1: 3.5rem;
+  --font-size-h1: clamp(2.125rem, 6vw, 4rem);
 }
 
 /* Global Styling */
@@ -25,15 +45,15 @@ html {
 }
 
 body {
-  background-color: var(--background-color);
-  color: var(--font-color);
-  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
   margin: 0;
   padding: 0;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Raleway', sans-serif;
+  font-family: var(--font-display);
 }
 
 h2 {
@@ -46,7 +66,7 @@ a {
 }
 
 a:hover {
-  color: var(--secondary-color);
+  color: var(--primary);
 }
 
 /* FOCUS */
@@ -56,7 +76,7 @@ a:hover {
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--font-color);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -85,13 +105,13 @@ img {
 
 .tooltip .tooltip-text {
   visibility: hidden;
-  background-color: black;
-  color: white;
+  background-color: var(--surface);
+  color: var(--ink);
   font-size: 1rem;
   text-align: center;
   padding: 0.5rem;
   border-radius: 5px;
-  border: 1px solid var(--primary-color);
+  border: 1px solid var(--primary);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -128,9 +148,9 @@ img {
   transform: translate(-50%, -150%);
   z-index: 20;
   padding: 0.75rem 1.5rem;
-  background-color: var(--background-color);
-  color: var(--font-color);
-  border: 2px solid var(--primary-color);
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--primary);
   border-radius: 0 0 5px 5px;
   transition: transform 0.2s;
 }
@@ -148,7 +168,10 @@ img {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0;
-  background-color: #0056b3;
+  /* --bg and not --surface: the nav hover is --primary text, which only passes
+     on --bg. The hairline is what separates the bar from the page under it. */
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
   z-index: 10;
 }
 
@@ -176,13 +199,13 @@ img {
 }
 
 .header-right nav ul li a {
-  color: var(--font-color);
+  color: var(--ink);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .header-right nav ul li a:hover {
-  color: var(--secondary-color);
+  color: var(--primary);
 }
 
 /* Hamburger button: mobile only, hidden everywhere else */
@@ -191,14 +214,14 @@ img {
   background: none;
   border: none;
   padding: 0.25rem;
-  color: var(--font-color);
+  color: var(--ink);
   font-size: 1.5rem;
   line-height: 0;
   cursor: pointer;
 }
 
 .nav-toggle:hover {
-  color: var(--secondary-color);
+  color: var(--primary);
 }
 
 /* Tablet */
@@ -236,7 +259,8 @@ img {
     gap: 0;
     margin: 0;
     padding: 0.5rem 0;
-    background-color: #0056b3;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
   .header-right nav ul.open {
     display: flex;
@@ -249,41 +273,34 @@ img {
 }
 
 /* HERO */
+/* min-height and no overflow:hidden, so that at high zoom or on a short screen
+   the title pushes the section taller instead of being clipped. */
 .hero-section {
   position: sticky;
   top: 0;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   z-index: 1;
-  /* The video is heavy: this keeps the hero from flashing white while it loads. */
-  background-color: var(--background-color);
-}
-
-.hero-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem;
+  background-color: var(--bg);
 }
 
 .hero-content {
-  position: absolute;
-  bottom: 3%;
-  left: 3%;
-  display: flex;
-  align-items: center;
-  z-index: 2;
-  width: 60%;
+  width: 100%;
+  text-align: center;
 }
 
+/* --font-size-h1 scales with the viewport between two rem bounds, so the title still
+   grows with the user's font-size setting; max-width in ch keeps the lines short
+   enough to read as a block. */
 .hero-title {
   font-size: var(--font-size-h1);
-  margin-right: auto;
-  width: 100%;
-  animation: fadeIn 3s ease forwards;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin: 0 auto;
 }
 
 @keyframes fadeIn {
@@ -291,76 +308,12 @@ img {
   to { opacity: 1; }
 }
 
-@keyframes slideInRight {
-  from { transform: translateX(200%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes borderColorChange {
-  0% {
-    border-color: white;
-  }
-  50% {
-    border-color: #007bff;
-  }
-  100% {
-    border-color: white;
-  }
-}
-
-.draggable-block {
-  width: 100px;
-  height: 50px;
-  background-color: rgba(255, 255, 255, 0.2);
-  border: 2px solid;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  cursor: grab;
-  animation: borderColorChange 2s infinite linear;
-}
-
-.slide-in-right {
-  animation: slideInRight 3s ease forwards;
-}
-
-/* Tablet */
-@media (max-width: 768px) {
-  .hero-content {
-    width: 90%;
-  }
-  .hero-title {
-    font-size: 1.8rem;
-  }
-  .draggable-block {
-    width: 80px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 1.4rem;
-  }
-  .draggable-block {
-    margin-top: 1rem;
-    width: 70px;
-    height: 35px;
-    font-size: 1rem;
-  }
-}
-
 /* ABOUT */
 .about-me {
   position: sticky;
   text-align: center;
   padding: 3%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   z-index: 2;
 }
 
@@ -398,13 +351,13 @@ img {
 }
 
 .about-me-icons a {
-  color: var(--font-color);
+  color: var(--ink);
   font-size: 1.5rem;
   transition: color 0.3s;
 }
 
 .about-me-icons a:hover {
-  color: var(--primary-color);
+  color: var(--primary);
 }
 
 .about-me-text {
@@ -437,7 +390,7 @@ img {
   position: sticky;
   text-align: center;
   padding: 3%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   z-index: 2;
 }
 
@@ -505,7 +458,7 @@ img {
   padding: 3%;
   text-align: center;
   z-index: 2;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   overflow-x: clip;
 }
 
@@ -517,18 +470,19 @@ img {
 
 .category-button {
   background: transparent;
-  color: var(--font-color);
+  color: var(--ink);
   border: none;
   padding: 10px 20px;
+  font-family: var(--font-accent);
   font-size: 1.2rem;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
   transition: color 0.3s ease;
 }
 
 .category-button.active {
-  color: var(--primary-color);
-  border-bottom: 2px solid var(--primary-color);
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
 }
 
 .certifications-slider {
@@ -599,7 +553,7 @@ img {
   position: sticky;
   text-align: center;
   padding: 3%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   z-index: 2;
 }
 
@@ -623,7 +577,7 @@ img {
 
 .icon-list svg {
   font-size: 2rem;
-  color: var(--primary-color);
+  color: var(--primary);
   transition: transform 0.3s;
 }
 
@@ -654,7 +608,7 @@ img {
 .skills {
   position: sticky;
   padding: 3%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   text-align: center;
   z-index: 2;
 }
@@ -668,7 +622,7 @@ img {
 }
 
 .skill-box {
-  background-color: #292929;
+  background-color: var(--surface);
   padding: 1.2rem;
   border-radius: 20px;
   position: relative;
@@ -679,7 +633,7 @@ img {
 
 .skill-box:hover {
   transform: scale(1.05);
-  background-color: #444;
+  background-color: var(--line);
   cursor: pointer;
 }
 
@@ -715,7 +669,7 @@ img {
   position: sticky;
   padding: 3%;
   text-align: center;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   z-index: 2;
 }
 
@@ -728,7 +682,8 @@ img {
 .project-column {
   width: 100%;
   padding: 1.5rem;
-  border: 1px solid var(--secondary-color);
+  /* No --surface fill: the subtitle below is --primary text, which fails on it. */
+  border: 1px solid var(--line);
   border-radius: 20px;
 }
 
@@ -740,7 +695,7 @@ img {
 .project-column p {
   font-size: 1rem;
   font-style: italic;
-  color: var(--primary-color);
+  color: var(--primary);
   margin-bottom: 1rem;
 }
 
@@ -755,21 +710,25 @@ img {
   text-align: left;
 }
 
+/* Primary button. Hover and focus change the border, never the fill, so the
+   label keeps the same 7.9:1 in every state instead of each state needing its
+   own check. */
 .read-more-button {
+  font-family: var(--font-accent);
   font-size: 1rem;
-  color: var(--font-color);
-  background: var(--primary-color);
-  border: none;
+  color: var(--on-cta);
+  background: var(--cta);
+  border: 1px solid var(--cta-border);
   border-radius: 100px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 700;
   margin-top: 1.5rem;
   padding: 0.8rem 2rem;
-  transition: background 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 
 .read-more-button:hover {
-  background: #0056b3;
+  border-color: var(--ink);
 }
 
 .modal-overlay {
@@ -787,7 +746,8 @@ img {
 }
 
 .modal-content {
-  background: var(--background-color);
+  background: var(--bg);
+  border: 1px solid var(--line);
   padding: 1.5rem;
   width: 60%;
   border-radius: 20px;
@@ -803,13 +763,13 @@ img {
 .modal-border {
   width: 80%;
   height: 2px;
-  background-color: var(--primary-color);
+  background-color: var(--primary);
   margin: 0.5rem auto 1rem;
 }
 
 .modal-subtitle {
   font-size: 1.2rem;
-  color: var(--secondary-color);
+  color: var(--ink-muted);
   margin-bottom: 1rem;
 }
 
@@ -830,32 +790,39 @@ img {
   margin: 2rem auto;
 }
 
+/* The hover goes to --ink and not to a darker blue: a darker shade of the
+   accent would drop below 4.5:1 on --bg. */
 .modal-link {
   display: inline-block;
-  color: #007bff;
+  color: var(--primary);
   font-weight: bold;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .modal-link:hover {
-  color: #0056b3;
+  color: var(--ink);
 }
 
+/* Secondary button: grey border and light text, so it reads as a button
+   without competing with the blue of the primary one. */
 .close-modal {
   width: 20%;
   margin: 0 auto;
   padding: 8px 12px;
-  background: #333;
-  color: var(--font-color);
-  border: none;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink-muted);
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .close-modal:hover {
-  background: #444;
+  background: var(--surface);
+  border-color: var(--ink);
 }
 
 /* Tablet & Mobile */
@@ -877,7 +844,7 @@ img {
 .contact {
   position: sticky;
   padding: 3%;
-  background-color: var(--background-color);
+  background-color: var(--bg);
   text-align: center;
   z-index: 1;
 }
@@ -897,13 +864,13 @@ img {
 }
 
 .contact-item a {
-  color: var(--font-color);
+  color: var(--ink);
   transition: color 0.3s ease;
   margin-bottom: 1rem;
 }
 
 .contact-item a:hover {
-  color: var(--primary-color);
+  color: var(--primary);
 }
 
 .contact-item p {
