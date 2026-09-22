@@ -116,7 +116,7 @@ const Projects = () => {
                 carries the project title to keep the buttons distinguishable. */}
             <button
               onClick={(e) => openModal(projectKey, e.currentTarget)}
-              className="read-more-button"
+              className="btn btn-primary read-more-button"
               aria-label={`Read more about ${projectDetails[projectKey].title}`}
             >
               Read more...
@@ -157,7 +157,7 @@ const Projects = () => {
                   {link.text}
                 </a>
               ))}
-              <button onClick={closeModal} className="close-modal">Close</button>
+              <button onClick={closeModal} className="btn btn-secondary close-modal">Close</button>
             </div>
           </div>
         </div>

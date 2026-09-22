@@ -4,9 +4,9 @@
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 
-// jsdom does not implement matchMedia, and react-slick (through enquire.js) calls
-// it at import time — without this, any test that renders Education fails to run
-// before a single assertion executes.
+// jsdom does not implement matchMedia, and Education reads it to decide whether
+// the carousel may move on its own (prefers-reduced-motion) — without this, any
+// test that renders it throws before a single assertion executes.
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,

@@ -1,5 +1,3 @@
-@import "~slick-carousel/slick/slick.css";
-@import "~slick-carousel/slick/slick-theme.css";
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;700&family=IBM+Plex+Sans:wght@600;700&display=swap');
 
 /* Every colour is picked for the pairs it appears in, not on its own. The ratios
@@ -20,6 +18,7 @@
      needs to be told apart, so the border is what carries that: 4.5:1. */
   --cta: #1E40AF;
   --on-cta: #F2F4F7;        /* 7.9:1 on --cta */
+  --on-cta-muted: #C9D6F5;  /* secondary text on --cta, 6.0:1 */
   --cta-border: #667DC9;
 
   /* Typography */
@@ -198,8 +197,12 @@ img {
   font-size: 1.2rem;
 }
 
+/* IBM Plex Sans, the accent face: the nav is interface, not prose, and the token
+   system already reserves this face for labels and controls. Without this rule
+   the links would inherit the body face (Inter). */
 .header-right nav ul li a {
   color: var(--ink);
+  font-family: var(--font-accent);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -301,6 +304,84 @@ img {
   letter-spacing: -0.02em;
   max-width: 18ch;
   margin: 0 auto;
+}
+
+/* The accent reads as text only on --bg, which is exactly where the hero sits. */
+.hero-eyebrow {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 1.25rem;
+}
+
+/* 17px, in rem so it still follows the user's font-size setting. */
+.hero-subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 52ch;
+  margin: 1.5rem auto 0;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* BUTTONS
+   The site has exactly two buttons, defined once here and nowhere else: every
+   <a> or <button> that looks like a button takes .btn plus one of the two. A
+   component may add layout (margins, alignment) but never shape or colour — the
+   four copies this replaced had drifted to three radii and four paddings.
+   Shape: 6px radius, 12px/22px padding. Hover and focus change the border,
+   never the fill, so the label keeps the same contrast in every state instead of
+   each state needing its own check. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  border-radius: 6px;
+  font-family: var(--font-accent);
+  font-size: var(--font-size-small);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Primary: filled and bordered. The fill is 2.0:1 against --bg, so the border
+   is what makes the control distinguishable (4.52:1) — not the fill. */
+.btn-primary {
+  font-weight: 700;
+  color: var(--on-cta);
+  background-color: var(--cta);
+  border: 1px solid var(--cta-border);
+}
+
+/* Secondary: no fill, text in --ink and a grey border
+   in --ink-muted: it keeps the shape of a button but takes blue out of it, so it
+   does not compete with the primary. */
+.btn-secondary {
+  font-weight: 600;
+  color: var(--ink);
+  background-color: transparent;
+  border: 1px solid var(--ink-muted);
 }
 
 @keyframes fadeIn {
@@ -421,18 +502,11 @@ img {
   align-items: center;
 }
 
+/* height: auto so the width/height attributes only reserve the aspect ratio. */
 .experience-image img {
   width: 100%;
   max-width: 360px;
-  background-color: white;
-  padding: 5%;
-  border-radius: 100px;
-}
-
-.company-name {
-  font-size: 2rem;
-  margin-top: 2rem;
-  font-weight: bold;
+  height: auto;
 }
 
 /* Tablet & Mobile */
@@ -448,11 +522,14 @@ img {
 }
 
 /* EDUCATION */
-/* overflow-x: clip contains the slider's prev/next arrows, which react-slick
-   positions absolutely outside the track: on narrow viewports they pushed the
-   document wider than the screen (403px on a 390px phone) and produced a
-   sideways rubber-band scroll. clip and not hidden, because hidden would make
-   this a scroll container and break the sticky positioning above. */
+/* Each credential is a badge: issuer curved on top, name in the middle, year
+   curved below. --disc and --disc-name are the two pairs measured by testing
+   every name line by line against the inner circle: at 212px the name fits at 16px, at 168px it fits at 13px. They
+   are not interpolated -- an in-between size is untested, and the measurement
+   showed 190/14 already spills one of the sixteen.
+   overflow-x: clip keeps a wide disc from pushing the document sideways on a
+   narrow screen. clip and not hidden, because hidden would make this a scroll
+   container and break the sticky positioning above. */
 .education {
   position: sticky;
   padding: 3%;
@@ -460,91 +537,211 @@ img {
   z-index: 2;
   background-color: var(--bg);
   overflow-x: clip;
+  --disc: 212px;
+  --disc-name: 16px;
 }
 
-.category-menu {
+/* The arrows are positioned against this box, at the two ends of the track. */
+.credentials-carousel {
+  position: relative;
+}
+
+/* The scrollbar is hidden, not the scrolling: touch, trackpad and the arrow keys
+   on the focused track still move it, and the arrow buttons cover the mouse. */
+.credentials-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem 0;
+}
+
+.credentials-track::-webkit-scrollbar {
+  display: none;
+}
+
+.credentials-track:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Snaps to center. Centring used to be unreachable for the first and last
+   badges — the scroll clamped at both ends,
+   which is why this was start — but the track now carries a copy of the list on
+   each side, so every real badge has neighbours and can sit in the middle. */
+.credentials-track > li {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  opacity: 0.8;
+  transition: opacity 0.35s ease;
+}
+
+/* The badges off-centre are dimmed to tell the centred one apart, and 0.8 is the
+   floor, measured by blending every colour of the disc with --bg:
+     0.80 -> name 6.17:1 · arcs 4.76:1 · border vs --bg 3.35:1   all pass
+     0.75 -> arcs 4.45:1, below the 4.5:1 of small text          fails
+   0.5 would break all three (arcs 2.94:1, border
+   2.07:1). These are live buttons, so the inactive-component exemption does not
+   apply. Hover and keyboard focus bring a badge back to full strength. */
+.credentials-track > li[data-centred],
+.credentials-track > li:hover,
+.credentials-track > li:focus-within {
+  opacity: 1;
+}
+
+/* Set for the single frame of the loop jump (Education.js), so the badge that
+   becomes centred does not fade in from the dimmed state. */
+.credentials-track.is-looping > li {
+  transition: none;
+}
+
+/* The secondary button of the system: no fill, --ink icon, --ink-muted border
+   (8.1:1 against --bg). The --bg fill is there so the badge passing underneath
+   does not show through the arrow. 44px for the touch target. */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.carousel-arrow-prev {
+  left: 0.5rem;
+}
+
+.carousel-arrow-next {
+  right: 0.5rem;
+}
+
+.carousel-arrow:hover {
+  border-color: var(--ink);
+}
+
+.carousel-arrow:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.credential-badge {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.credential-badge:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* The fill is 2.0:1 against --bg, below the 3:1 a component needs to be told
+   apart, so the border is what carries it. */
+.credential-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  background-color: var(--cta);
+  border: 2px solid var(--cta-border);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.credential-badge:hover .credential-disc,
+.credential-badge:focus-visible .credential-disc {
+  transform: scale(1.05);
+  border-color: var(--ink);
+}
+
+/* The viewBox is fixed at 200x200 and scaled by the box, so the curved text
+   keeps the same proportion of the disc at either size. */
+.credential-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.credential-ring text {
+  font-family: var(--font-accent);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  fill: var(--on-cta-muted);
+  text-transform: uppercase;
+}
+
+/* Almost the full width of the inner circle, not the square inscribed in it: a
+   circle is widest across the middle, and boxing the text into the square forced
+   words to break mid-way ("Prompt En-gineering"). */
+.credential-name {
+  width: calc(var(--disc) * 0.66 * 0.92);
+  font-family: var(--font-display);
+  font-size: var(--disc-name);
+  line-height: 1.18;
+  color: var(--on-cta);
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.credentials-controls {
   display: flex;
   justify-content: center;
-  margin-bottom: 2rem;
+  margin-top: 0.5rem;
 }
 
-.category-button {
-  background: transparent;
-  color: var(--ink);
-  border: none;
-  padding: 10px 20px;
-  font-family: var(--font-accent);
-  font-size: 1.2rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
 
-.category-button.active {
-  color: var(--primary);
-  border-bottom: 2px solid var(--primary);
-}
-
-.certifications-slider {
-  text-align: center;
-}
-
-.certification-card {
-  max-width: 75%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.certification-card img {
+/* Capped by height, not only by width: the certificates are landscape and a few
+   are nearly square, so a width-only cap let the tall ones push the footer out. */
+.credential-certificate {
+  display: block;
+  width: auto;
   max-width: 100%;
-  margin: 0 auto;
-  margin-bottom: 1rem;
-  border-radius: 10px;
-  transition: transform 0.3s ease;
+  max-height: 55vh;
+  margin: 1rem auto 0;
+  border-radius: 6px;
 }
 
-.certification-card img:hover {
-  transform: scale(1.05);
-}
-
-.education .tooltip .tooltip-text {
-  width: 80%;
-  bottom: 20%;
-}
-
-.slide-in .certification-card {
-  animation: slideIn 0.5s ease-in-out forwards;
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+/* The issuer's official badge: small on purpose. It is proof, not decoration,
+   and it must not compete with the certificate below it. */
+.credential-official-badge {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin: 1rem auto 0;
 }
 
 /* Tablet & Mobile */
 @media (max-width: 768px) {
-  .certifications-slider .certification-card {
-    max-width: 80%;
+  .education {
+    --disc: 168px;
+    --disc-name: 13px;
   }
-  .category-menu {
-    flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credentials-track {
+    scroll-behavior: auto;
   }
-  .category-button, .certification-card h3 {
-    font-size: 1.2rem;
-  }
-  .category-button.active {
-    border: none;
-  }
-  .education .tooltip .tooltip-text {
-    width: 100%;
-    bottom: -20%;
+  .credential-disc,
+  .credentials-track > li {
+    transition: none;
   }
 }
 
@@ -710,25 +907,9 @@ img {
   text-align: left;
 }
 
-/* Primary button. Hover and focus change the border, never the fill, so the
-   label keeps the same 7.9:1 in every state instead of each state needing its
-   own check. */
+/* Layout only: the look is .btn .btn-primary. */
 .read-more-button {
-  font-family: var(--font-accent);
-  font-size: 1rem;
-  color: var(--on-cta);
-  background: var(--cta);
-  border: 1px solid var(--cta-border);
-  border-radius: 100px;
-  cursor: pointer;
-  font-weight: 700;
   margin-top: 1.5rem;
-  padding: 0.8rem 2rem;
-  transition: border-color 0.3s ease;
-}
-
-.read-more-button:hover {
-  border-color: var(--ink);
 }
 
 .modal-overlay {
@@ -745,11 +926,17 @@ img {
   animation: fadeIn 0.5s ease forwards;
 }
 
+/* The overlay centres its content and cannot scroll, so anything taller than the
+   screen is simply cut off at both ends: with a certificate inside, the Close
+   button would fall off the bottom with no way to reach it. The
+   dialog keeps its own scroll instead. */
 .modal-content {
   background: var(--bg);
   border: 1px solid var(--line);
   padding: 1.5rem;
   width: 60%;
+  max-height: 90vh;
+  overflow-y: auto;
   border-radius: 20px;
   position: relative;
   text-align: center;
@@ -783,11 +970,19 @@ img {
   margin: 0 0 1rem 1.5rem;
 }
 
+/* Stuck to the bottom of the dialog, so the way out is on screen whatever the
+   content above is doing. On a 1280x700 screen a certificate pushes Close 93px
+   past the edge, and the only way back would be a scroll inside a box that does
+   not look scrollable. */
 .modal-footer {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin: 2rem auto;
+  margin: 2rem auto 0;
+  position: sticky;
+  bottom: 0;
+  background-color: var(--bg);
+  padding: 1rem 0;
 }
 
 /* The hover goes to --ink and not to a darker blue: a darker shade of the
@@ -804,25 +999,10 @@ img {
   color: var(--ink);
 }
 
-/* Secondary button: grey border and light text, so it reads as a button
-   without competing with the blue of the primary one. */
+/* Layout only: the look is .btn .btn-secondary. The footer is a flex column,
+   which would stretch the button to the full width; it sizes to its label. */
 .close-modal {
-  width: 20%;
-  margin: 0 auto;
-  padding: 8px 12px;
-  font-family: var(--font-accent);
-  font-weight: 600;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--ink-muted);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-.close-modal:hover {
-  background: var(--surface);
-  border-color: var(--ink);
+  align-self: center;
 }
 
 /* Tablet & Mobile */

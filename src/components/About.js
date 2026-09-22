@@ -11,7 +11,14 @@ const About = () => {
           {/* Intrinsic dimensions declared so the browser reserves the space
               before the file arrives: without them the text below shifts when
               the image lands (CLS). The CSS still controls the rendered size. */}
-          <img src="images/Foto-CV.jpg" alt="Hernán Cifalá" width="288" height="288" loading="lazy" />
+          {/* 500x500 for a 250px slot: the previous file was 288px and looked
+              soft on a 2x screen. Same shot LinkedIn uses, so both surfaces show
+              the same face. */}
+          {/* PUBLIC_URL and not a relative path: "images/..." resolves against the
+              address bar, so at /Portfolio without the trailing slash it asked for
+              /images/ and got the HTML page back. Production hid it because GitHub
+              Pages adds the slash; the dev server does not. */}
+          <img src={`${process.env.PUBLIC_URL}/images/Foto-Perfil.jpg`} alt="Hernán Cifalá" width="500" height="500" loading="lazy" />
           <p className="about-me-name">Hernán Cifalá | Developer</p>
           {/* The icons are the whole link content, so each one needs an explicit
               accessible name: an <svg> alone leaves the link unnamed. */}

@@ -8,7 +8,7 @@ const Experience = () => {
         {/* Text Content Column */}
         <div className="experience-text">
           <h3>Ssr. LowCode Developer</h3>
-          <p><strong>Company:</strong> Metódica Digital</p>
+          <p><strong>Company:</strong> Metódica</p>
           <p><strong>Type:</strong> Part-time Remote</p>
           <p><strong>Duration:</strong> November 2023 – Present</p>
           <p>
@@ -18,8 +18,10 @@ const Experience = () => {
 
         {/* Company Image Column */}
         <div className="experience-image">
-          <img src="images/Logo Metódica.webp" alt="Metódica Digital" width="262" height="70" loading="lazy" />
-          <p className="company-name">Metódica Digital</p>
+          {/* The current brand mark, white on transparent: it sits on
+              the page background as is, without the white plate the old logo
+              needed. 720px wide for a 360px slot, so it stays sharp on a 2x screen. */}
+          <img src={`${process.env.PUBLIC_URL}/images/Logo Metodica.webp`} alt="Metódica" width="720" height="122" loading="lazy" />
         </div>
       </div>
     </section>
