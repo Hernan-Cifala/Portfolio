@@ -2,18 +2,22 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
 describe('App shell', () => {
-  test('renders the site heading', () => {
-    render(<App />);
-    expect(
-      screen.getByRole('heading', { name: /Hernán Cifalá \| Developer/i })
-    ).toBeInTheDocument();
+  test('has exactly one h1, and it is the hero claim', () => {
+    // The site name in the header used to be a second <h1>.
+    const { container } = render(<App />);
+    const h1s = container.querySelectorAll('h1');
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveClass('hero-title');
   });
 
-  test('renders the sections the navigation anchors point to', () => {
+  test('every navigation link points to a section that exists', () => {
     const { container } = render(<App />);
-    // The site has no router: navigation is anchors, so these ids are the contract.
-    ['about', 'growth', 'contact', 'projects'].forEach((id) => {
-      expect(container.querySelector(`#${id}`)).toBeInTheDocument();
+    // The site has no router: navigation is anchors, so these ids are the
+    // contract. Read from the nav itself, so a new link cannot go untested.
+    const links = within(screen.getByRole('navigation')).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual(['About', 'Experience', 'Projects', 'Contact']);
+    links.forEach((a) => {
+      expect(container.querySelector(a.getAttribute('href'))).toBeInTheDocument();
     });
   });
 
@@ -61,17 +65,15 @@ describe('Education credentials', () => {
     expect(badge).toHaveFocus();
   });
 
-  test('a credential with no recorded year does not show one', () => {
+  test('ChatGPT Prompt Engineering carries the year LinkedIn publishes', () => {
     render(<App />);
-    // Only ChatGPT Prompt Engineering has no date on the certificate itself, so
-    // the badge leaves the lower arc out and the dialog shows the issuer alone
-    // instead of printing a year nobody measured. The other eight carry the year
-    // printed on their certificate.
+    // Its certificate has no date, so the badge takes 2023, the year LinkedIn
+    // already publishes, and both agree.
     const badge = screen.getByRole('button', {
-      name: /^ChatGPT Prompt Engineering for Developers\. DeepLearning\.AI\. Open details$/i
+      name: /^ChatGPT Prompt Engineering for Developers\. DeepLearning\.AI, 2023\. Open details$/i
     });
     fireEvent.click(badge);
-    expect(within(screen.getByRole('dialog')).getByText('DeepLearning.AI')).toBeInTheDocument();
+    expect(within(screen.getByRole('dialog')).getByText('DeepLearning.AI · 2023')).toBeInTheDocument();
   });
 
   test('the official issuer badge is shown only where one exists', () => {

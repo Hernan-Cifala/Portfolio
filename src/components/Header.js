@@ -11,8 +11,10 @@ const Header = () => {
 
   return (
     <header className="header">
+      {/* A <p> and not an <h1>: the page heading is the claim in the
+          hero, and a second <h1> here left the document with two. */}
       <div className="header-left">
-        <h1>Hernán Cifalá | Developer</h1>
+        <p className="site-name">Hernán Cifalá | Developer</p>
       </div>
       <div className="header-right">
         <button
@@ -27,9 +29,11 @@ const Header = () => {
         </button>
         <nav id="main-nav">
           <ul className={menuOpen ? 'open' : ''}>
-            <li><a href="#about" onClick={closeMenu}>About Me</a></li>
-            <li><a href="#growth" onClick={closeMenu}>My Growth</a></li>
-            <li><a href="#contact" onClick={closeMenu}>Contact Me</a></li>
+            {/* Each link names the section it leads to. */}
+            <li><a href="#about" onClick={closeMenu}>About</a></li>
+            <li><a href="#experience" onClick={closeMenu}>Experience</a></li>
+            <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
+            <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
           </ul>
         </nav>
       </div>

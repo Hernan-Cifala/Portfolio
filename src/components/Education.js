@@ -7,8 +7,10 @@ import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 // badge where one exists, and the longer description live in the dialog.
 //
 // Ordered newest first, and the years are the ones printed on each certificate:
-//   - ChatGPT Prompt Engineering carries NO date. The badge leaves the lower arc
-//     out and it sorts last; an approximate year is not printed.
+//   - ChatGPT Prompt Engineering is the exception: its certificate carries no
+//     date, so it uses the month LinkedIn already publishes (2023-11).
+//   - A credential with year: '' leaves the lower arc out and sorts last; an
+//     approximate year is never printed.
 //
 // img and badge are relative to public/ and get PUBLIC_URL prepended where they
 // are rendered: a bare relative path broke at /Portfolio without the trailing slash.
@@ -49,6 +51,17 @@ const credentials = [
     w: 1754,
     h: 1240,
     desc: 'Foundational training in full-stack development centered around Node.js, time-management and teamwork.'
+  },
+  {
+    // The certificate itself carries no date. 2023 is the one LinkedIn already
+    // publishes (2023-11), taken as-is so both surfaces agree.
+    title: 'ChatGPT Prompt Engineering for Developers',
+    issuer: 'DeepLearning.AI',
+    year: '2023',
+    img: 'images/ChatGPT Prompt Engineering for Developers Certificate.jpg',
+    w: 1351,
+    h: 558,
+    desc: 'Course focused on mastering prompt engineering with AI language models like ChatGPT.'
   },
   {
     title: 'JavaScript Algorithms and Data Structures',
@@ -97,17 +110,6 @@ const credentials = [
     w: 1241,
     h: 709,
     desc: 'Recognized English qualification for intermediate-advanced users, focusing on real-world application.'
-  },
-  {
-    // The certificate carries no date, so none is shown. Sorted last for that
-    // reason, not by age.
-    title: 'ChatGPT Prompt Engineering for Developers',
-    issuer: 'DeepLearning.AI',
-    year: '',
-    img: 'images/ChatGPT Prompt Engineering for Developers Certificate.jpg',
-    w: 1351,
-    h: 558,
-    desc: 'Course focused on mastering prompt engineering with AI language models like ChatGPT.'
   }
 ];
 

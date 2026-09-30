@@ -6,7 +6,6 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Education from './components/Education';
 import Tools from './components/Tools';
-import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import './App.css';  // Imported globally in App.js
@@ -21,14 +20,15 @@ function App() {
       <Header />
       {/* Everything below the header is the page content: without a main
           landmark, screen reader users have no way to skip the navigation. */}
+      {/* The work comes right after the experience, so a reader reaches the
+          projects without scrolling past sections that say less about them. */}
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Experience />
-        <Education />
-        <Tools />
-        <Skills />
         <Projects />
+        <Tools />
+        <Education />
       </main>
       {/* Outside <main> on purpose: Contact renders the page <footer>, and a
           footer nested inside main is not the contentinfo landmark. */}

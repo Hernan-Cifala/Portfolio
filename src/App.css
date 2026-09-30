@@ -5,7 +5,7 @@
 :root {
   /* Neutrals */
   --bg: #16181C;
-  --surface: #1F2227;       /* raised: cards, tooltips */
+  --surface: #1F2227;       /* raised: cards, the modal */
   --line: #2E333B;          /* hairlines, and the raised hover of a card */
   --ink: #F2F4F7;           /* body text, 16.1:1 */
   --ink-muted: #A9B0BA;     /* secondary text, 8.1:1 */
@@ -102,40 +102,6 @@ img {
   height: auto;
 }
 
-.tooltip .tooltip-text {
-  visibility: hidden;
-  background-color: var(--surface);
-  color: var(--ink);
-  font-size: 1rem;
-  text-align: center;
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: 1px solid var(--primary);
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-@media (max-width: 768px) {
-  .tooltip .tooltip-text {
-    font-size: 0.8rem;
-  }
-}
-
-.tooltip {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.tooltip:hover .tooltip-text {
-  visibility: visible;
-  opacity: 1;
-}
-
 /* SKIP LINK */
 /* Off screen until it takes focus, so it is the first stop for keyboard users
    and invisible to everyone else. It has to outrank the fixed header's z-index,
@@ -182,9 +148,13 @@ img {
   margin-right: 3%;
 }
 
-.header-left h1 {
+/* The display face and the margin the <h1> used to get from the browser, set
+   explicitly now that it is a <p>, so the header keeps its height. */
+.header-left .site-name {
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: bold;
+  margin: 0.67em 0;
 }
 
 .header-right nav ul {
@@ -232,7 +202,7 @@ img {
   .header {
     text-align: center;
   }
-  .header-left h1 {
+  .header-left .site-name {
     font-size: 1.2rem;
   }
   .header-right nav ul {
@@ -245,7 +215,7 @@ img {
   .header {
     text-align: left;
   }
-  .header-left h1 {
+  .header-left .site-name {
     font-size: 1rem;
   }
   .nav-toggle {
@@ -325,6 +295,38 @@ img {
   margin: 1.5rem auto 0;
 }
 
+/* The stack as plain words split by dots, in the eyebrow's colour: --primary,
+   which reads as text only on --bg (4.8:1) — where the hero sits. No border:
+   at 1.4:1 nobody saw it, and a bordered pill would read as a control. */
+.hero-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.hero-chips li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+}
+
+/* The separator is generated between the items. The empty alternative
+   text keeps screen readers from announcing "dot" between the names. */
+.hero-chips li + li::before {
+  content: "·";
+  content: "·" / "";
+}
+
+.hero-chip {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-small);
+}
+
 .hero-actions {
   display: flex;
   justify-content: center;
@@ -352,11 +354,16 @@ img {
   font-size: var(--font-size-small);
   line-height: 1.2;
   text-decoration: none;
+  color: var(--btn-ink);
   cursor: pointer;
   transition: border-color 0.3s ease;
 }
 
+/* The label colour is restated on hover on purpose: the global a:hover
+   outranks a single class, so without this the buttons that are links (the
+   hero's two) turned blue on hover and the ones that are <button> did not. */
 .btn:hover {
+  color: var(--btn-ink);
   border-color: var(--ink);
 }
 
@@ -369,7 +376,7 @@ img {
    is what makes the control distinguishable (4.52:1) — not the fill. */
 .btn-primary {
   font-weight: 700;
-  color: var(--on-cta);
+  --btn-ink: var(--on-cta);
   background-color: var(--cta);
   border: 1px solid var(--cta-border);
 }
@@ -379,7 +386,7 @@ img {
    does not compete with the primary. */
 .btn-secondary {
   font-weight: 600;
-  color: var(--ink);
+  --btn-ink: var(--ink);
   background-color: transparent;
   border: 1px solid var(--ink-muted);
 }
@@ -482,17 +489,56 @@ img {
   gap: 2rem;
 }
 
-.experience-text {
+/* A vertical line with one marker per position, newest on top. Left-aligned at
+   every width: centred, the markers would have nothing to hang from. */
+.experience-timeline {
   flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1rem 1rem 2rem;
+  border-left: 2px solid var(--line);
   text-align: left;
   font-size: 1rem;
-  padding: 1rem;
   line-height: 1.8;
 }
 
-.experience-text h3 {
+.experience-item {
+  position: relative;
+}
+
+.experience-item + .experience-item {
+  margin-top: 2.5rem;
+}
+
+.experience-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-2rem - 7px);
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  /* --cta-border: 4.5:1 on --bg, over the 3:1 a graphic needs. --line would
+     have been 1.4:1 and the marker would not read. */
+  border: 2px solid var(--cta-border);
+}
+
+.experience-dates {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-small);
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.experience-item h3 {
   font-size: 1.5rem;
-  margin-bottom: 1rem;
+  margin: 0.25rem 0 0;
+}
+
+.experience-company {
+  color: var(--ink-muted);
+  margin: 0 0 0.75rem;
 }
 
 .experience-image {
@@ -509,15 +555,17 @@ img {
   height: auto;
 }
 
-/* Tablet & Mobile */
+/* Tablet & Mobile. The logo stacks above the timeline, whose border starts at
+   its top edge: without a gap the line runs into the logo. At full width the
+   logo is as wide as the heading above it and competes with it. */
 @media (max-width: 768px) {
   .experience-content {
     flex-direction: column-reverse;
     justify-content: center;
-    gap: 0rem;
+    gap: 2rem;
   }
-  .experience-text {
-    text-align: center;
+  .experience-image img {
+    max-width: 240px;
   }
 }
 
@@ -631,8 +679,9 @@ img {
   border-color: var(--ink);
 }
 
+/* Same focus ring as .btn and the rest of the site. */
 .carousel-arrow:focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -754,110 +803,88 @@ img {
   z-index: 2;
 }
 
+/* Four groups of four, one row per tool. The groups share the page grid's
+   rows through subgrid, so the headings line up across the columns and so does
+   every row of tools: the tallest entry in a row sets that row for all four.
+   Each group spans five rows, its heading and its four tools. */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 2rem;
+  row-gap: 1.1rem;
   margin-top: 2.5rem;
+  text-align: left;
+}
+
+.tools-column {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
 }
 
 .tools-column h3 {
   font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.icon-list {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
+.tool-list {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.icon-list svg {
+/* Icon on the left, name and line on the right. */
+.tool-item {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.tool-item svg {
   font-size: 2rem;
   color: var(--primary);
-  transition: transform 0.3s;
 }
 
-.icon-list svg:hover {
-  transform: scale(1.2);
+.tool-name {
+  display: block;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.tools .tooltip .tooltip-text {
-  width: 200px;
-  bottom: 125%;
+.tool-line {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
-/* Tablet & Mobile */
-@media (max-width: 768px) {
+/* Two groups per row, then one. A group below another needs air above its
+   heading: the grid's row gap is sized for tools, not for groups. */
+@media (max-width: 1024px) {
   .tools-grid {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tools-column:nth-child(n + 3) h3 {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .tools-column:nth-child(n + 2) h3 {
+    margin-top: 1.5rem;
   }
   .tools-column h3 {
     font-size: 1.2rem;
-  }
-  .icon-list svg {
-    font-size: 1.8rem;
-  }
-}
-
-/* SKILLS */
-.skills {
-  position: sticky;
-  padding: 3%;
-  background-color: var(--bg);
-  text-align: center;
-  z-index: 2;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 1.5rem;
-  margin-top: 2.5rem;
-  position: relative;
-}
-
-.skill-box {
-  background-color: var(--surface);
-  padding: 1.2rem;
-  border-radius: 20px;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.3s, background-color 0.3s;
-  cursor: pointer;
-}
-
-.skill-box:hover {
-  transform: scale(1.05);
-  background-color: var(--line);
-  cursor: pointer;
-}
-
-.skill-box h3 {
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-}
-
-.skill-box p {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* Tablet */
-@media (max-width: 768px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .skill-item {
-    font-size: 1.2rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1029,39 +1056,59 @@ img {
   z-index: 1;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
-  margin-top: 2.5rem;
+.contact-lead {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
-.contact-item {
+.contact-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-.contact-item a {
+/* Layout only: the look is .btn .btn-primary. The address can be wider than
+   a 320px screen, so it is allowed to break rather than push the page. */
+.contact-email {
+  gap: 0.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 44px tall so each link is a comfortable touch target without a box. */
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--font-accent);
+  font-weight: 600;
   color: var(--ink);
   transition: color 0.3s ease;
-  margin-bottom: 1rem;
 }
 
-.contact-item a:hover {
+.contact-links a:hover {
   color: var(--primary);
 }
 
-.contact-item p {
-  font-size: 1rem;
-  max-width: 300px;
+.contact-links a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* Tablet & Mobile */
-@media (max-width: 768px) {
-  .contact-grid {
-    display: flex;
-    flex-direction: column;
-  }
+.contact-links svg {
+  font-size: 1.25rem;
 }
