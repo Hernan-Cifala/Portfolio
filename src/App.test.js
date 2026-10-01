@@ -33,7 +33,7 @@ describe('Education credentials', () => {
   test('renders one badge per credential', () => {
     render(<App />);
     const track = screen.getByRole('list', { name: 'Certifications' });
-    expect(within(track).getAllByRole('button')).toHaveLength(9);
+    expect(within(track).getAllByRole('button')).toHaveLength(16);
   });
 
   test('has no category menu', () => {
@@ -126,11 +126,21 @@ describe('Projects modal', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  // On <html>, not <body>: html sets overflow-x, so html is what scrolls the
+  // page. A lock on body left the page scrolling behind the dialog.
   test('locks background scrolling while open and restores it on close', () => {
     openFirstModal();
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(document.body.style.overflow).not.toBe('hidden');
+    expect(document.documentElement.style.overflow).not.toBe('hidden');
+  });
+
+  // Every section is sticky with a z-index, so a dialog rendered inside one is
+  // painted under the sections after it.
+  test('renders outside every section, directly under body', () => {
+    const dialog = openFirstModal();
+    expect(dialog.closest('section')).toBeNull();
+    expect(dialog.closest('.modal-overlay').parentElement).toBe(document.body);
   });
 
   test('returns focus to the button that opened it', () => {

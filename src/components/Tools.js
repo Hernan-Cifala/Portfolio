@@ -16,37 +16,37 @@ const groups = [
   {
     heading: 'LowCode',
     tools: [
-      { Icon: SiWix, name: 'Wix Studio' },
-      { Icon: SiMake, name: 'Make' },
-      { Icon: BsChatDots, name: 'UChat' },
-      { Icon: SiNotion, name: 'Notion' }
+      { Icon: SiWix, name: 'Wix Studio', line: 'Custom sites and CMS pages' },
+      { Icon: SiMake, name: 'Make', line: 'Automations in production' },
+      { Icon: BsChatDots, name: 'UChat', line: 'WhatsApp messaging flows' },
+      { Icon: SiNotion, name: 'Notion', line: 'Databases for automations' }
     ]
   },
   {
     heading: 'AI',
     tools: [
-      { Icon: SiClaudecode, name: 'Claude Code' },
-      { Icon: BsStars, name: 'LLMs' },
-      { Icon: SiPython, name: 'Python' },
-      { Icon: BsUiChecks, name: 'Playwright' }
+      { Icon: SiClaudecode, name: 'Claude Code', line: 'AI-augmented development' },
+      { Icon: BsStars, name: 'LLMs', line: 'ChatGPT, Gemini and Claude' },
+      { Icon: SiPython, name: 'Python', line: 'Data work via Claude Code' },
+      { Icon: BsUiChecks, name: 'Playwright', line: 'Automated browser checks' }
     ]
   },
   {
     heading: 'Web',
     tools: [
-      { Icon: SiReact, name: 'React' },
-      { Icon: SiHtml5, name: 'HTML' },
-      { Icon: SiCss, name: 'CSS' },
-      { Icon: SiJavascript, name: 'JavaScript' }
+      { Icon: SiReact, name: 'React', line: 'The front end of this site' },
+      { Icon: SiHtml5, name: 'HTML', line: 'Semantic, accessible markup' },
+      { Icon: SiCss, name: 'CSS', line: 'Responsive, custom layouts' },
+      { Icon: SiJavascript, name: 'JavaScript', line: 'Velo code, interactivity' }
     ]
   },
   {
     heading: 'Tools',
     tools: [
-      { Icon: SiGit, name: 'Git' },
-      { Icon: SiGithub, name: 'GitHub' },
-      { Icon: SiFigma, name: 'Figma' },
-      { Icon: FaDatabase, name: 'SQL' }
+      { Icon: SiGit, name: 'Git', line: 'Version control for code' },
+      { Icon: SiGithub, name: 'GitHub', line: 'Code hosting, site deploys' },
+      { Icon: SiFigma, name: 'Figma', line: 'Designs turned into sites' },
+      { Icon: FaDatabase, name: 'SQL', line: 'Querying data for analysis' }
     ]
   }
 ];

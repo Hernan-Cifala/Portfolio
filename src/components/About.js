@@ -4,7 +4,7 @@ import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 const About = () => {
   return (
     <section className="about-me" id='about'>
-      <h2>About Me</h2>
+      <h2>About</h2>
       <div className="about-me-content">
         {/* Profile Image Column */}
         <div className="about-me-image">
@@ -36,14 +36,13 @@ const About = () => {
 
         {/* Text Column */}
         <div className="about-me-text">
-          <h3>Professional Development</h3>
-        
-            <p>I am an analytical thinker with a strong technical background and a passion for development. My focus is on creating solutions for small and medium-sized businesses using low-code platforms and prompt engineering, driving growth and efficiency through digital projects.</p>
+          <h3>How I work</h3>
 
-            <p>I am passionate about technology, that set of tools that enables the fusion of creative thinking and technical approach, allowing us to create, share, and connect innovative ideas.</p>
+          <p>I build websites, automations and the AI tooling behind them. Since 2023 I've worked remotely at a close-knit tech company, where everything ships to production and then has to be maintained.</p>
 
-            <p>Throughout my learning journey, I have completed a series of online courses and acquired knowledge in various technologies. Even in my current job, I am always on the lookout for new challenges and opportunities to continue learning and growing professionally.</p>
-          
+          <p>Before building, I measure what's already there: more than once, the real job was fixing what existed, not adding what was asked. After building, I check: I wrote automated accessibility and spelling checks, and ran them on published work too.</p>
+
+          <p>And I write it down: I often write the reports that explain what was built, how and why, for people who didn't build it.</p>
         </div>
       </div>
     </section>

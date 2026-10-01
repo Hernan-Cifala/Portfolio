@@ -1,24 +1,91 @@
 // src/components/Education.js
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import Modal from './Modal';
 
 // One badge per credential: the disc shows the issuer curved on top, the name in
 // the middle and the year curved below. The certificate, the issuer's official
 // badge where one exists, and the longer description live in the dialog.
 //
-// Ordered newest first, and the years are the ones printed on each certificate:
-//   - ChatGPT Prompt Engineering is the exception: its certificate carries no
-//     date, so it uses the month LinkedIn already publishes (2023-11).
-//   - A credential with year: '' leaves the lower arc out and sorts last; an
-//     approximate year is never printed.
+// Ordered newest first. Every year is the issue date on record — printed on the
+// certificate, or kept by the issuing platform when the certificate prints none
+// (the Anthropic certificates, the Wix Studio and Make badges, ChatGPT Prompt
+// Engineering). A year is never estimated.
 //
 // img and badge are relative to public/ and get PUBLIC_URL prepended where they
 // are rendered: a bare relative path broke at /Portfolio without the trailing slash.
+// A credential issued as a badge only has no img: the dialog shows the badge alone.
 //
 // w/h are the file's intrinsic dimensions, not the rendered size: they let the
 // browser reserve the slot before the image arrives, so the dialog does not jump
 // (CLS). The CSS keeps controlling how big it actually looks.
 const credentials = [
+  {
+    title: 'Claude Code in Action',
+    issuer: 'Anthropic',
+    year: '2026',
+    img: 'images/Claude Code in Action Certificate.png',
+    w: 1488,
+    h: 1128,
+    desc: "Anthropic's course on developing with Claude Code, the agentic coding tool behind my AI tooling and site pipelines."
+  },
+  {
+    title: 'Introduction to Model Context Protocol',
+    issuer: 'Anthropic',
+    year: '2026',
+    img: 'images/Introduction to Model Context Protocol Certificate.png',
+    w: 1488,
+    h: 1128,
+    desc: "Anthropic's introduction to MCP, the open protocol that connects AI models to external tools and data."
+  },
+  {
+    title: 'Claude with the Anthropic API',
+    issuer: 'Anthropic',
+    year: '2026',
+    img: 'images/Claude with the Anthropic API Certificate.png',
+    w: 1488,
+    h: 1128,
+    desc: "Anthropic's course on building with the Claude API, calling the model directly from code."
+  },
+  {
+    title: 'Introduction to agent skills',
+    issuer: 'Anthropic',
+    year: '2026',
+    img: 'images/Introduction to agent skills Certificate.png',
+    w: 1488,
+    h: 1128,
+    desc: "Anthropic's introduction to agent skills: packaged instructions and resources that Claude loads for specific tasks."
+  },
+  {
+    title: 'Google Prompting Essentials',
+    issuer: 'Google',
+    year: '2025',
+    img: 'images/Google Prompting Essentials Certificate.jpg',
+    w: 1650,
+    h: 1275,
+    badge: 'images/badges/Google Prompting Essentials Badge.png',
+    badgeW: 600,
+    badgeH: 600,
+    desc: "Google's course on writing effective prompts for everyday work with generative AI."
+  },
+  {
+    title: 'Wix Studio Certified Developer',
+    issuer: 'Wix',
+    year: '2025',
+    badge: 'images/badges/Wix Studio Badge.png',
+    badgeW: 451,
+    badgeH: 451,
+    desc: "Wix's developer certification for Wix Studio, the platform I build client sites on."
+  },
+  {
+    title: 'Make Academy — Intermediate',
+    issuer: 'Make',
+    year: '2025',
+    badge: 'images/badges/Make Intermediate Badge.png',
+    badgeW: 600,
+    badgeH: 600,
+    desc: "Make's intermediate certification in building automation scenarios, the tool behind my production automations."
+  },
   {
     title: 'Wix Velo Certification',
     issuer: 'Wix',
@@ -29,7 +96,7 @@ const credentials = [
     badge: 'images/badges/Wix Velo Badge.png',
     badgeW: 1080,
     badgeH: 1080,
-    desc: 'Certification preparing developers to build advanced web applications without traditional coding.'
+    desc: "Wix's certification in Velo, the JavaScript layer for custom code, CMS logic and APIs on Wix sites."
   },
   {
     title: 'Wix Accessibility Certification',
@@ -41,7 +108,7 @@ const credentials = [
     badge: 'images/badges/Wix Accessibility Badge.png',
     badgeW: 1080,
     badgeH: 1080,
-    desc: 'Certification covering best practices in creating accessible websites, ensuring content is usable for people with disabilities.'
+    desc: "Wix's certification in building accessible websites, a standard I now also check automatically."
   },
   {
     title: 'Codo a Codo',
@@ -50,7 +117,7 @@ const credentials = [
     img: 'images/Codo a Codo Certificate.jpg',
     w: 1754,
     h: 1240,
-    desc: 'Foundational training in full-stack development centered around Node.js, time-management and teamwork.'
+    desc: '208-hour web development program by the City of Buenos Aires, focused on JavaScript and Node.js.'
   },
   {
     // The certificate itself carries no date. 2023 is the one LinkedIn already
@@ -61,7 +128,7 @@ const credentials = [
     img: 'images/ChatGPT Prompt Engineering for Developers Certificate.jpg',
     w: 1351,
     h: 558,
-    desc: 'Course focused on mastering prompt engineering with AI language models like ChatGPT.'
+    desc: 'Short course on prompting language models from code to summarize, extract and transform text.'
   },
   {
     title: 'JavaScript Algorithms and Data Structures',
@@ -70,7 +137,7 @@ const credentials = [
     img: 'images/Freecodecamp JavaScript Algorithms and Data Structures Certificate.jpg',
     w: 1069,
     h: 720,
-    desc: 'Comprehensive JavaScript-focused program covering algorithms, object-oriented, and functional programming.'
+    desc: '300-hour certification in JavaScript fundamentals, algorithms and data structures, built through projects.'
   },
   {
     title: 'Responsive Web Design',
@@ -79,7 +146,7 @@ const credentials = [
     img: 'images/Freecodecamp Responsive Web Design Certificate.jpg',
     w: 1069,
     h: 720,
-    desc: 'Modern responsive web design program focused on developing HTML and CSS techniques.'
+    desc: '300-hour certification in HTML and CSS: responsive layouts built through hands-on projects.'
   },
   {
     title: 'Argentina Programa',
@@ -88,7 +155,7 @@ const credentials = [
     img: 'images/Argentina Programa Certificate.jpg',
     w: 1949,
     h: 1241,
-    desc: 'Foundational training in full-stack development centered around Angular, project management and autonomy.'
+    desc: "Argentina's national programming program, on its junior web development track."
   },
   {
     title: 'Google Data Analytics Professional Certificate',
@@ -100,7 +167,7 @@ const credentials = [
     badge: 'images/badges/Google Data Analytics Badge.png',
     badgeW: 1000,
     badgeH: 1000,
-    desc: 'Advanced Data Analytics program teaching the use of tools for data cleaning, processing, analysis and visualization.'
+    desc: "Google's 8-course data analysis program; the ad campaign case study in Projects came from it."
   },
   {
     title: 'First Certificate Exam in English',
@@ -109,7 +176,7 @@ const credentials = [
     img: 'images/First Certificate Exam in English.jpg',
     w: 1241,
     h: 709,
-    desc: 'Recognized English qualification for intermediate-advanced users, focusing on real-world application.'
+    desc: 'Cambridge English exam at CEFR level B2, passed at Grade B with a score of 176.'
   }
 ];
 
@@ -183,8 +250,8 @@ const Education = () => {
   // stops while someone is reading, and resumes when they leave.
   const [interacting, setInteracting] = useState(false);
   const trackRef = useRef(null);
-  const modalRef = useRef(null);
-  const lastFocusedRef = useRef(null);
+  // The badge that opened the dialog, so focus can be handed back on close.
+  const [trigger, setTrigger] = useState(null);
   const arcId = useId();
 
   // One badge per step, always the same distance, in either direction.
@@ -220,7 +287,7 @@ const Education = () => {
         const index = centredIndex(track);
         if (index < n * REAL || index >= n * (REAL + 1)) {
           // The jump swaps which <li> is centred, and the new one would fade in
-          // from the dimmed opacity: a visible flicker exactly at the loop point,
+          // from the dimmed colours: a visible flicker exactly at the loop point,
           // which reads as the carousel restarting. Transitions are switched off
           // for the jump and back on the next frame.
           track.classList.add('is-looping');
@@ -243,52 +310,12 @@ const Education = () => {
     return () => clearInterval(timer);
   }, [paused, interacting, openCredential, step]);
 
-  const openModal = (credential, trigger) => {
-    lastFocusedRef.current = trigger;
+  const openModal = (credential, button) => {
+    setTrigger(button);
     setOpenCredential(credential);
   };
 
   const closeModal = useCallback(() => setOpenCredential(null), []);
-
-  // Same contract as the projects dialog: Escape closes, Tab cycles inside, the
-  // page behind does not scroll, and focus goes back to the badge that opened it.
-  useEffect(() => {
-    if (!openCredential) return undefined;
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        closeModal();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-
-      const focusables = modalRef.current?.querySelectorAll(
-        'a[href], button, [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusables || focusables.length === 0) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener('keydown', onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    modalRef.current?.focus();
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      lastFocusedRef.current?.focus();
-    };
-  }, [openCredential, closeModal]);
 
   return (
     <section className="education">
@@ -392,35 +419,27 @@ const Education = () => {
       </div>
 
       {openCredential && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div
-            className="modal-content"
-            onClick={(event) => event.stopPropagation()}
-            ref={modalRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="credential-modal-title"
-            tabIndex={-1}
-          >
-            <h3 className="modal-title" id="credential-modal-title">{openCredential.title}</h3>
-            <div className="modal-border"></div>
-            <h4 className="modal-subtitle">
-              {openCredential.issuer}{openCredential.year ? ` · ${openCredential.year}` : ''}
-            </h4>
-            <p className="modal-paragraph">{openCredential.desc}</p>
-            {/* The issuer's own badge, where it exists: inside the certificate
-                its logo is permitted use, which is why it lives here and not on
-                the disc outside. */}
-            {openCredential.badge && (
-              <img
-                className="credential-official-badge"
-                src={`${process.env.PUBLIC_URL}/${openCredential.badge}`}
-                alt={`${openCredential.issuer} official badge for ${openCredential.title}`}
-                width={openCredential.badgeW}
-                height={openCredential.badgeH}
-                loading="lazy"
-              />
-            )}
+        <Modal
+          title={openCredential.title}
+          subtitle={`${openCredential.issuer}${openCredential.year ? ` · ${openCredential.year}` : ''}`}
+          onClose={closeModal}
+          returnFocusTo={trigger}
+        >
+          <p className="modal-paragraph">{openCredential.desc}</p>
+          {/* The issuer's own badge, where it exists: inside the certificate
+              its logo is permitted use, which is why it lives here and not on
+              the disc outside. */}
+          {openCredential.badge && (
+            <img
+              className={`credential-official-badge${openCredential.img ? '' : ' is-alone'}`}
+              src={`${process.env.PUBLIC_URL}/${openCredential.badge}`}
+              alt={`${openCredential.issuer} official badge for ${openCredential.title}`}
+              width={openCredential.badgeW}
+              height={openCredential.badgeH}
+              loading="lazy"
+            />
+          )}
+          {openCredential.img && (
             <img
               className="credential-certificate"
               src={`${process.env.PUBLIC_URL}/${openCredential.img}`}
@@ -429,11 +448,8 @@ const Education = () => {
               height={openCredential.h}
               loading="lazy"
             />
-            <div className="modal-footer">
-              <button onClick={closeModal} className="btn btn-secondary close-modal">Close</button>
-            </div>
-          </div>
-        </div>
+          )}
+        </Modal>
       )}
     </section>
   );

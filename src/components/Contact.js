@@ -10,8 +10,8 @@ import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 const Contact = () => {
   return (
     <footer className="contact" id='contact'>
-      <h2>Contact Me</h2>
-      <p className="contact-lead">Email me at hernan.cifala@gmail.com and let's talk about technology, creativity and innovation.</p>
+      <h2>Contact</h2>
+      <p className="contact-lead">If something here caught your eye, reach me by email, or find me on LinkedIn. Always up for a conversation about web, automation and AI.</p>
       <div className="contact-actions">
         {/* The mailto drops target="_blank" because it opens a mail client, not
             a tab — some browsers just leave an empty tab behind. */}

@@ -2,6 +2,7 @@
 import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Stats from './components/Stats';
 import About from './components/About';
 import Experience from './components/Experience';
 import Education from './components/Education';
@@ -24,6 +25,7 @@ function App() {
           projects without scrolling past sections that say less about them. */}
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <Stats />
         <About />
         <Experience />
         <Projects />

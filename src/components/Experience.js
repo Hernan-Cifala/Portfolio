@@ -1,20 +1,32 @@
 import React from 'react';
 
-// Two positions at the same company, newest first, so the promotion shows.
-// An entry without a description shows title, company and dates only.
+// Every position at the same company, newest first. One entry per title: the
+// site used to show a single entry that paired the latest title with the first
+// start date, which hid the promotions. A description is a list of paragraphs.
 const positions = [
+  {
+    title: 'AI Automation Developer',
+    type: 'Part-time Remote',
+    dates: 'November 2026 – Present',
+    description: [
+      'Automations and development with AI at the core, built entirely with Claude Code.'
+    ]
+  },
   {
     title: 'Ssr. LowCode Developer',
     type: 'Part-time Remote',
-    dates: 'November 2024 – Present',
-    description:
-      'In my role as a Semi-Senior LowCode Developer at Metódica, I build dynamic websites with Wix, automate workflows using Make, and develop intelligent chatbots through UChat. My focus is on streamlining processes and enhancing user engagement, helping clients achieve digital transformation efficiently and effectively.'
+    dates: 'November 2024 – October 2026',
+    description: [
+      'Wix Studio and Velo sites, Make automations including an AI invoice pipeline, and AI-augmented development with Claude Code since June 2026.'
+    ]
   },
   {
     title: 'Junior NoCode Developer',
     type: 'Part-time Remote',
     dates: 'November 2023 – November 2024',
-    description: ''
+    description: [
+      'Wix sites built from Figma designs, Make automations across Notion and third-party APIs, and three UChat systems still in use.'
+    ]
   }
 ];
 
@@ -31,7 +43,9 @@ const Experience = () => {
               <p className="experience-dates">{position.dates}</p>
               <h3>{position.title}</h3>
               <p className="experience-company">Metódica · {position.type}</p>
-              {position.description && <p>{position.description}</p>}
+              {position.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </li>
           ))}
         </ol>

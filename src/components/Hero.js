@@ -4,19 +4,17 @@ const Hero = () => {
   return (
     <section className="hero-section">
       <div className="hero-content">
-        {/* The four pieces of the hero: eyebrow, claim, one line of support,
-            and two calls to action. The claim also lives in the meta description
-            and og:description: changing it here leaves those two behind. */}
-        {/* The headline, split across the hero in its three parts: the role is
-            the eyebrow, the proposition belongs in the title, and the stack goes
-            in the chips. The whole headline would not fit the eyebrow: wider than
-            the title on desktop, 5-7 lines on mobile. */}
+        {/* The LinkedIn headline, split across the hero in its three parts:
+            the role is the eyebrow, the proposition is the title, and the stack
+            goes in the chips. The whole headline in the eyebrow was wider than
+            the title on desktop and ran to 5-7 lines on mobile.
+            ⚠️ The meta description and og:description in public/index.html
+            carry their own wording — changing the copy here leaves them behind. */}
         <p className="hero-eyebrow">LowCode Web Developer</p>
-        <h1 className="hero-title">
-          Hernán Cifalá builds systems that run themselves.
-        </h1>
+        <h1 className="hero-title">Building systems that work for you.</h1>
         <p className="hero-subtitle">
-          Wix Studio, Make and LLM agents — put together so a small team works like a bigger one.
+          Remote since 2023, managing my own time. I look for the real problem
+          and check my work before it goes live.
         </p>
         {/* role="list" because list-style: none makes Safari stop announcing
             a <ul> as a list. */}
