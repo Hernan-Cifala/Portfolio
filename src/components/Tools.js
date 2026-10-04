@@ -16,37 +16,37 @@ const groups = [
   {
     heading: 'LowCode',
     tools: [
-      { Icon: SiWix, name: 'Wix Studio', line: 'Custom sites and CMS pages' },
-      { Icon: SiMake, name: 'Make', line: 'Automations in production' },
-      { Icon: BsChatDots, name: 'UChat', line: 'WhatsApp messaging flows' },
-      { Icon: SiNotion, name: 'Notion', line: 'Databases for automations' }
+      { Icon: SiWix, name: 'Wix Studio', line: 'Sites built end to end, with the CMS and Velo code' },
+      { Icon: SiMake, name: 'Make', line: 'Integrations across Notion, Google Sheets and APIs' },
+      { Icon: BsChatDots, name: 'UChat', line: 'WhatsApp templates and Slack alerts for errors' },
+      { Icon: SiNotion, name: 'Notion', line: 'Databases that automations read from and write to' }
     ]
   },
   {
     heading: 'AI',
     tools: [
-      { Icon: SiClaudecode, name: 'Claude Code', line: 'AI-augmented development' },
-      { Icon: BsStars, name: 'LLMs', line: 'ChatGPT, Gemini and Claude' },
-      { Icon: SiPython, name: 'Python', line: 'Data work via Claude Code' },
-      { Icon: BsUiChecks, name: 'Playwright', line: 'Automated browser checks' }
+      { Icon: SiClaudecode, name: 'Claude Code', line: 'Internal tools, quality checks and site pipelines' },
+      { Icon: BsStars, name: 'LLMs', line: 'ChatGPT, Gemini, Claude: automations and daily tasks' },
+      { Icon: SiPython, name: 'Python', line: 'Data scripts, written and run through Claude Code' },
+      { Icon: BsUiChecks, name: 'Playwright', line: 'Style extraction and visual verification of sites' }
     ]
   },
   {
     heading: 'Web',
     tools: [
-      { Icon: SiReact, name: 'React', line: 'The front end of this site' },
-      { Icon: SiHtml5, name: 'HTML', line: 'Semantic, accessible markup' },
-      { Icon: SiCss, name: 'CSS', line: 'Responsive, custom layouts' },
-      { Icon: SiJavascript, name: 'JavaScript', line: 'Velo code, interactivity' }
+      { Icon: SiReact, name: 'React', line: 'Component-based UIs, starting with this portfolio' },
+      { Icon: SiHtml5, name: 'HTML', line: 'Semantic, accessible markup, audited against WCAG' },
+      { Icon: SiCss, name: 'CSS', line: "Custom styling beyond Wix's built-in design limits" },
+      { Icon: SiJavascript, name: 'JavaScript', line: 'Velo code: custom logic, CMS queries and API calls' }
     ]
   },
   {
     heading: 'Tools',
     tools: [
-      { Icon: SiGit, name: 'Git', line: 'Version control for code' },
-      { Icon: SiGithub, name: 'GitHub', line: 'Code hosting, site deploys' },
-      { Icon: SiFigma, name: 'Figma', line: 'Designs turned into sites' },
-      { Icon: FaDatabase, name: 'SQL', line: 'Querying data for analysis' }
+      { Icon: SiGit, name: 'Git', line: 'Version control for code, tooling and documentation' },
+      { Icon: SiGithub, name: 'GitHub', line: 'Repositories, public archives and static deploys' },
+      { Icon: SiFigma, name: 'Figma', line: 'Designs turned into pages, three breakpoints each' },
+      { Icon: FaDatabase, name: 'SQL', line: 'Querying datasets, as in the ad campaign case study' }
     ]
   }
 ];

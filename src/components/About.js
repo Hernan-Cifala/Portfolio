@@ -38,11 +38,11 @@ const About = () => {
         <div className="about-me-text">
           <h3>How I work</h3>
 
-          <p>I build websites, automations and the AI tooling behind them. Since 2023 I've worked remotely at a close-knit tech company, where everything ships to production and then has to be maintained.</p>
+          <p>I build websites, automations and the AI tooling behind them. Since 2023 I've worked remotely at a close-knit tech company, where projects ship to production and then have to be maintained.</p>
 
-          <p>Before building, I measure what's already there: more than once, the real job was fixing what existed, not adding what was asked. After building, I check: I wrote automated accessibility and spelling checks, and ran them on published work too.</p>
+          <p>Before building, I measure what's already there: more than once, the real job was fixing what existed. After building, I check: I wrote accessibility, performance and responsive layout checks, and ran them on work that was already live.</p>
 
-          <p>And I write it down: I often write the reports that explain what was built, how and why, for people who didn't build it.</p>
+          <p>And I write it down: reports on what was built, how and why, for anyone to follow. AI speeds up drafting, but I check the facts and get the tone right before it goes out.</p>
         </div>
       </div>
     </section>

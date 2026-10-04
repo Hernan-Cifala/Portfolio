@@ -472,8 +472,11 @@ img {
   gap: 2rem;
 }
 
+/* min-width so the photo keeps its 250px and the name its single line just
+   above the tablet breakpoint, where flex shrank this column to 215px. */
 .about-me-image {
   flex: 1;
+  min-width: 16.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -521,6 +524,13 @@ img {
   margin-bottom: 1rem;
 }
 
+/* pretty keeps a word from sitting alone on the last line of a paragraph. */
+.about-me-text p,
+.about-me-name,
+.experience-item p {
+  text-wrap: pretty;
+}
+
 /* Tablet & Mobile */
 @media (max-width: 768px) {
   .about-me-content {
@@ -528,8 +538,10 @@ img {
     justify-content: center;
     gap: 0rem;
   }
+  /* Left-aligned like the Experience timeline below: centred, a paragraph of
+     five to seven lines has no fixed edge for the eye to return to. */
   .about-me-text {
-    text-align: center;
+    text-align: left;
   }
 }
 
@@ -608,10 +620,12 @@ img {
   align-items: center;
 }
 
-/* height: auto so the width/height attributes only reserve the aspect ratio. */
+/* height: auto so the width/height attributes only reserve the aspect ratio.
+   The mark is a wide wordmark: at 360px it was a 61px strip beside a timeline
+   ten times taller. */
 .experience-image img {
   width: 100%;
-  max-width: 360px;
+  max-width: 480px;
   height: auto;
 }
 
@@ -932,8 +946,14 @@ img {
   color: var(--ink);
 }
 
+/* Capped below the width of the shortest line, so every line breaks into two
+   at every width: uncapped, lines of 48 to 53 characters sat right at the
+   column width and a row mixed one-line and two-line entries. balance evens
+   out the two lines, so the second is not a single word. */
 .tool-line {
   margin: 0;
+  max-width: 19rem;
+  text-wrap: balance;
   color: var(--ink-muted);
   font-size: 0.95rem;
   line-height: 1.5;

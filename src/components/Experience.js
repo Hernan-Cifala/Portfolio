@@ -23,9 +23,9 @@ const positions = [
   {
     title: 'Junior NoCode Developer',
     type: 'Part-time Remote',
-    dates: 'November 2023 – November 2024',
+    dates: 'November 2023 – October 2024',
     description: [
-      'Wix sites built from Figma designs, Make automations across Notion and third-party APIs, and three UChat systems still in use.'
+      'Wix sites built from Figma, Make automations across Notion and third-party APIs, and UChat flows for WhatsApp messaging and error reporting, still in use.'
     ]
   }
 ];
@@ -54,7 +54,7 @@ const Experience = () => {
         <div className="experience-image">
           {/* The current brand mark, white on transparent: it sits on
               the page background as is, without the white plate the old logo
-              needed. 720px wide for a 360px slot, so it stays sharp on a 2x screen. */}
+              needed. 720px wide: sharp at 1x, and at 1.5x of its 480px slot. */}
           <img src={`${process.env.PUBLIC_URL}/images/Logo Metodica.webp`} alt="Metódica" width="720" height="122" loading="lazy" />
         </div>
       </div>
