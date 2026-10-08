@@ -9,15 +9,17 @@ import Education from './components/Education';
 import Tools from './components/Tools';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import { LanguageProvider, useLanguage } from './i18n';
 import './App.css';  // Imported globally in App.js
 
-function App() {
+function Page() {
+  const { t } = useLanguage();
   return (
     <div>
       {/* First focusable element in the DOM on purpose: it lets keyboard users
           jump past the nav. The target needs tabIndex -1 so the jump moves the
           focus and not just the scroll position. */}
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">{t.skipLink}</a>
       <Header />
       {/* Everything below the header is the page content: without a main
           landmark, screen reader users have no way to skip the navigation. */}
@@ -36,6 +38,14 @@ function App() {
           footer nested inside main is not the contentinfo landmark. */}
       <Contact />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <Page />
+    </LanguageProvider>
   );
 }
 

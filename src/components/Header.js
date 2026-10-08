@@ -1,8 +1,11 @@
 // src/components/Header.js
 import React, { useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import { useLanguage } from '../i18n';
+import LanguageSwitch from './LanguageSwitch';
 
 const Header = () => {
+  const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   // The links are the only navigation the site has, so on mobile they collapse
@@ -14,13 +17,13 @@ const Header = () => {
       {/* A <p> and not an <h1>: the page heading is the claim in the
           hero, and a second <h1> here left the document with two. */}
       <div className="header-left">
-        <p className="site-name">Hernán Cifalá | Developer</p>
+        <p className="site-name">{t.header.siteName}</p>
       </div>
       <div className="header-right">
         <button
           type="button"
           className="nav-toggle"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
           aria-expanded={menuOpen}
           aria-controls="main-nav"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -29,13 +32,17 @@ const Header = () => {
         </button>
         <nav id="main-nav">
           <ul className={menuOpen ? 'open' : ''}>
-            {/* Each link names the section it leads to. */}
-            <li><a href="#about" onClick={closeMenu}>About</a></li>
-            <li><a href="#experience" onClick={closeMenu}>Experience</a></li>
-            <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
-            <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
+            {/* Each link names the section it leads to: a generic label did not
+                say which section it opened. */}
+            <li><a href="#about" onClick={closeMenu}>{t.header.nav.about}</a></li>
+            <li><a href="#experience" onClick={closeMenu}>{t.header.nav.experience}</a></li>
+            <li><a href="#projects" onClick={closeMenu}>{t.header.nav.projects}</a></li>
+            <li><a href="#contact" onClick={closeMenu}>{t.header.nav.contact}</a></li>
           </ul>
         </nav>
+        {/* After the nav in the DOM, so the tab order matches what is seen: at the
+            right end on desktop, next to the menu button on mobile. */}
+        <LanguageSwitch />
       </div>
     </header>
   );

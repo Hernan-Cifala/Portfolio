@@ -1,10 +1,12 @@
 import React from 'react';
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { useLanguage } from '../i18n';
 
 const About = () => {
+  const { t } = useLanguage();
   return (
     <section className="about-me" id='about'>
-      <h2>About</h2>
+      <h2>{t.about.heading}</h2>
       <div className="about-me-content">
         {/* Profile Image Column */}
         <div className="about-me-image">
@@ -19,7 +21,7 @@ const About = () => {
               /images/ and got the HTML page back. Production hid it because GitHub
               Pages adds the slash; the dev server does not. */}
           <img src={`${process.env.PUBLIC_URL}/images/Foto-Perfil.jpg`} alt="Hernán Cifalá" width="500" height="500" loading="lazy" />
-          <p className="about-me-name">Hernán Cifalá | Developer</p>
+          <p className="about-me-name">{t.about.name}</p>
           {/* The icons are the whole link content, so each one needs an explicit
               accessible name: an <svg> alone leaves the link unnamed. */}
           <div className="about-me-icons">
@@ -28,21 +30,19 @@ const About = () => {
                 appearing, and without it in the name nobody else does. The
                 mailto says "email app" and not "new tab", which is what it
                 actually does. */}
-            <a href="mailto:hernan.cifala@gmail.com" aria-label="Email Hernán Cifalá (opens your email app)"><FaEnvelope /></a>
-            <a href="https://www.linkedin.com/in/hernan-cifala/" target="_blank" rel="noopener noreferrer" aria-label="Hernán Cifalá on LinkedIn (opens in a new tab)"><FaLinkedin /></a>
-            <a href="https://github.com/Hernan-Cifala" target="_blank" rel="noopener noreferrer" aria-label="Hernán Cifalá on GitHub (opens in a new tab)"><FaGithub /></a>
+            <a href="mailto:hernan.cifala@gmail.com" aria-label={t.about.emailLabel}><FaEnvelope /></a>
+            <a href="https://www.linkedin.com/in/hernan-cifala/" target="_blank" rel="noopener noreferrer" aria-label={t.about.linkedinLabel}><FaLinkedin /></a>
+            <a href="https://github.com/Hernan-Cifala" target="_blank" rel="noopener noreferrer" aria-label={t.about.githubLabel}><FaGithub /></a>
           </div>
         </div>
 
         {/* Text Column */}
         <div className="about-me-text">
-          <h3>How I work</h3>
+          <h3>{t.about.subheading}</h3>
 
-          <p>I build websites, automations and the AI tooling behind them. Since 2023 I've worked remotely at a close-knit tech company, where projects ship to production and then have to be maintained.</p>
-
-          <p>Before building, I measure what's already there: more than once, the real job was fixing what existed. After building, I check: I wrote accessibility, performance and responsive layout checks, and ran them on work that was already live.</p>
-
-          <p>And I write it down: reports on what was built, how and why, for anyone to follow. AI speeds up drafting, but I check the facts and get the tone right before it goes out.</p>
+          {t.about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </div>
     </section>

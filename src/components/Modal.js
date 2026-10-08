@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { format, useLanguage } from '../i18n';
 
 const FOCUSABLE = 'a[href], button, [tabindex]:not([tabindex="-1"])';
 
@@ -13,6 +14,7 @@ const FOCUSABLE = 'a[href], button, [tabindex]:not([tabindex="-1"])';
 //   - Escape closes, Tab cycles inside, and focus goes back to the element that
 //     opened it (passed in, because a pointer click does not always focus it).
 const Modal = ({ title, subtitle, links = [], onClose, returnFocusTo, children }) => {
+  const { t } = useLanguage();
   const dialogRef = useRef(null);
   const titleId = useId();
 
@@ -72,11 +74,11 @@ const Modal = ({ title, subtitle, links = [], onClose, returnFocusTo, children }
             // link's name, so dropping it would lose the text and leave only the
             // warning.
             <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="modal-link"
-               aria-label={`${link.text} (opens in a new tab)`}>
+               aria-label={format(t.modal.externalLinkLabel, { text: link.text })}>
               {link.text}
             </a>
           ))}
-          <button type="button" onClick={onClose} className="btn btn-secondary close-modal">Close</button>
+          <button type="button" onClick={onClose} className="btn btn-secondary close-modal">{t.modal.close}</button>
         </div>
       </div>
     </div>,

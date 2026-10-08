@@ -1,5 +1,61 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
+import en from './i18n/en';
+import es from './i18n/es';
+import { format, missingKeys, unexpectedKeys } from './i18n';
+
+afterEach(() => {
+  window.localStorage.clear();
+  document.documentElement.lang = 'en';
+});
+
+describe('Dictionaries', () => {
+  test('Spanish has no key that English lacks, and no key of the wrong kind', () => {
+    // A misspelt key would sit unused while the English text keeps showing.
+    expect(unexpectedKeys(en, es)).toEqual([]);
+  });
+
+  test('the shape checks catch what they are meant to catch', () => {
+    const reference = { a: 'x', group: { b: 'y' }, list: ['p'] };
+    expect(missingKeys(reference, { a: 'x' })).toEqual(['group.b', 'list']);
+    expect(unexpectedKeys(reference, { typo: 'x', group: 'flat', list: 'not a list' }))
+      .toEqual(['typo', 'group', 'list']);
+  });
+
+  test('format fills placeholders and leaves unknown ones visible', () => {
+    expect(format('{title} certificate', { title: 'Codo a Codo' })).toBe('Codo a Codo certificate');
+    expect(format('{title}, {year}', { title: 'X' })).toBe('X, {year}');
+  });
+});
+
+describe('Language switch', () => {
+  test('starts in English, with html lang to match', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: /^EN, English$/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^ES, Español$/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  test('switching to Spanish sets html lang and remembers the choice', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /^ES, Español$/ }));
+    expect(document.documentElement.lang).toBe('es');
+    expect(screen.getByRole('button', { name: /^ES, Español$/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(window.localStorage.getItem('portfolio-language')).toBe('es');
+  });
+
+  test('a stored choice is applied on load', () => {
+    window.localStorage.setItem('portfolio-language', 'es');
+    render(<App />);
+    expect(document.documentElement.lang).toBe('es');
+  });
+
+  test('each option is marked with its own language', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: /^ES, Español$/ })).toHaveAttribute('lang', 'es');
+    expect(screen.getByRole('button', { name: /^EN, English$/ })).toHaveAttribute('lang', 'en');
+  });
+});
 
 describe('App shell', () => {
   test('has exactly one h1, and it is the hero claim', () => {

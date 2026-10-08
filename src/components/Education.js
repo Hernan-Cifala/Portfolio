@@ -2,10 +2,14 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Modal from './Modal';
+import { format, useLanguage } from '../i18n';
 
 // One badge per credential: the disc shows the issuer curved on top, the name in
 // the middle and the year curved below. The certificate, the issuer's official
 // badge where one exists, and the longer description live in the dialog.
+//
+// Title and issuer are the credential's official names and stay the same in every
+// language; the description lives in the dictionaries under the credential's id.
 //
 // Ordered newest first. Every year is the issue date on record — printed on the
 // certificate, or kept by the issuing platform when the certificate prints none
@@ -21,42 +25,43 @@ import Modal from './Modal';
 // (CLS). The CSS keeps controlling how big it actually looks.
 const credentials = [
   {
+    id: 'claudeCodeInAction',
     title: 'Claude Code in Action',
     issuer: 'Anthropic',
     year: '2026',
     img: 'images/Claude Code in Action Certificate.png',
     w: 1488,
-    h: 1128,
-    desc: "Anthropic's course on developing with Claude Code, the agentic coding tool behind my AI tooling and site pipelines."
+    h: 1128
   },
   {
+    id: 'modelContextProtocol',
     title: 'Introduction to Model Context Protocol',
     issuer: 'Anthropic',
     year: '2026',
     img: 'images/Introduction to Model Context Protocol Certificate.png',
     w: 1488,
-    h: 1128,
-    desc: "Anthropic's introduction to MCP, the open protocol that connects AI models to external tools and data."
+    h: 1128
   },
   {
+    id: 'anthropicApi',
     title: 'Claude with the Anthropic API',
     issuer: 'Anthropic',
     year: '2026',
     img: 'images/Claude with the Anthropic API Certificate.png',
     w: 1488,
-    h: 1128,
-    desc: "Anthropic's course on building with the Claude API, calling the model directly from code."
+    h: 1128
   },
   {
+    id: 'agentSkills',
     title: 'Introduction to agent skills',
     issuer: 'Anthropic',
     year: '2026',
     img: 'images/Introduction to agent skills Certificate.png',
     w: 1488,
-    h: 1128,
-    desc: "Anthropic's introduction to agent skills: packaged instructions and resources that Claude loads for specific tasks."
+    h: 1128
   },
   {
+    id: 'googlePrompting',
     title: 'Google Prompting Essentials',
     issuer: 'Google',
     year: '2025',
@@ -65,28 +70,28 @@ const credentials = [
     h: 1275,
     badge: 'images/badges/Google Prompting Essentials Badge.png',
     badgeW: 600,
-    badgeH: 600,
-    desc: "Google's course on writing effective prompts for everyday work with generative AI."
+    badgeH: 600
   },
   {
+    id: 'wixStudio',
     title: 'Wix Studio Certified Developer',
     issuer: 'Wix',
     year: '2025',
     badge: 'images/badges/Wix Studio Badge.png',
     badgeW: 451,
-    badgeH: 451,
-    desc: "Wix's developer certification for Wix Studio, the platform I build client sites on."
+    badgeH: 451
   },
   {
+    id: 'makeIntermediate',
     title: 'Make Academy — Intermediate',
     issuer: 'Make',
     year: '2025',
     badge: 'images/badges/Make Intermediate Badge.png',
     badgeW: 600,
-    badgeH: 600,
-    desc: "Make's intermediate certification in building automation scenarios, the tool behind my production automations."
+    badgeH: 600
   },
   {
+    id: 'wixVelo',
     title: 'Wix Velo Certification',
     issuer: 'Wix',
     year: '2024',
@@ -95,10 +100,10 @@ const credentials = [
     h: 1080,
     badge: 'images/badges/Wix Velo Badge.png',
     badgeW: 1080,
-    badgeH: 1080,
-    desc: "Wix's certification in Velo, the JavaScript layer for custom code, CMS logic and APIs on Wix sites."
+    badgeH: 1080
   },
   {
+    id: 'wixAccessibility',
     title: 'Wix Accessibility Certification',
     issuer: 'Wix',
     year: '2024',
@@ -107,57 +112,57 @@ const credentials = [
     h: 1080,
     badge: 'images/badges/Wix Accessibility Badge.png',
     badgeW: 1080,
-    badgeH: 1080,
-    desc: "Wix's certification in building accessible websites, a standard I now also check automatically."
+    badgeH: 1080
   },
   {
+    id: 'codoACodo',
     title: 'Codo a Codo',
     issuer: 'GCBA',
     year: '2024',
     img: 'images/Codo a Codo Certificate.jpg',
     w: 1754,
-    h: 1240,
-    desc: '208-hour web development program by the City of Buenos Aires, focused on JavaScript and Node.js.'
+    h: 1240
   },
   {
     // The certificate itself carries no date. 2023 is the one LinkedIn already
     // publishes (2023-11), taken as-is so both surfaces agree.
+    id: 'chatgptPrompting',
     title: 'ChatGPT Prompt Engineering for Developers',
     issuer: 'DeepLearning.AI',
     year: '2023',
     img: 'images/ChatGPT Prompt Engineering for Developers Certificate.jpg',
     w: 1351,
-    h: 558,
-    desc: 'Short course on prompting language models from code to summarize, extract and transform text.'
+    h: 558
   },
   {
+    id: 'fccJavascript',
     title: 'JavaScript Algorithms and Data Structures',
     issuer: 'freeCodeCamp',
     year: '2023',
     img: 'images/Freecodecamp JavaScript Algorithms and Data Structures Certificate.jpg',
     w: 1069,
-    h: 720,
-    desc: '300-hour certification in JavaScript fundamentals, algorithms and data structures, built through projects.'
+    h: 720
   },
   {
+    id: 'fccResponsive',
     title: 'Responsive Web Design',
     issuer: 'freeCodeCamp',
     year: '2023',
     img: 'images/Freecodecamp Responsive Web Design Certificate.jpg',
     w: 1069,
-    h: 720,
-    desc: '300-hour certification in HTML and CSS: responsive layouts built through hands-on projects.'
+    h: 720
   },
   {
+    id: 'argentinaPrograma',
     title: 'Argentina Programa',
     issuer: 'INTI',
     year: '2023',
     img: 'images/Argentina Programa Certificate.jpg',
     w: 1949,
-    h: 1241,
-    desc: "Argentina's national programming program, on its junior web development track."
+    h: 1241
   },
   {
+    id: 'googleDataAnalytics',
     title: 'Google Data Analytics Professional Certificate',
     issuer: 'Google',
     year: '2022',
@@ -166,17 +171,16 @@ const credentials = [
     h: 1275,
     badge: 'images/badges/Google Data Analytics Badge.png',
     badgeW: 1000,
-    badgeH: 1000,
-    desc: "Google's 8-course data analysis program; the ad campaign case study in Projects came from it."
+    badgeH: 1000
   },
   {
+    id: 'cambridgeFce',
     title: 'First Certificate Exam in English',
     issuer: 'Cambridge',
     year: '2016',
     img: 'images/First Certificate Exam in English.jpg',
     w: 1241,
-    h: 709,
-    desc: 'Cambridge English exam at CEFR level B2, passed at Grade B with a score of 176.'
+    h: 709
   }
 ];
 
@@ -244,6 +248,7 @@ const centreOn = (track, index, behavior) => {
 };
 
 const Education = () => {
+  const { t } = useLanguage();
   const [openCredential, setOpenCredential] = useState(null);
   const [paused, setPaused] = useState(prefersReducedMotion);
   // Pointer over the track or keyboard focus inside it: the automatic advance
@@ -319,7 +324,7 @@ const Education = () => {
 
   return (
     <section className="education">
-      <h2>Education</h2>
+      <h2>{t.education.heading}</h2>
 
       {/* A scrollable region needs to be reachable and labelled: with the arrow
           keys as the only way across, a keyboard user has to be able to land on it.
@@ -339,7 +344,7 @@ const Education = () => {
           type="button"
           className="carousel-arrow carousel-arrow-prev"
           onClick={() => step(-1)}
-          aria-label="Previous certification"
+          aria-label={t.education.previous}
         >
           <FaChevronLeft aria-hidden="true" focusable="false" />
         </button>
@@ -349,7 +354,7 @@ const Education = () => {
           ref={trackRef}
           tabIndex={0}
           role="list"
-          aria-label="Certifications"
+          aria-label={t.education.carouselLabel}
         >
           {Array.from({ length: COPIES }, () => credentials).flat().map((credential, position) => {
             const copy = Math.floor(position / credentials.length);
@@ -357,13 +362,13 @@ const Education = () => {
             const top = `${arcId}-top-${position}`;
             const bottom = `${arcId}-bottom-${position}`;
             return (
-              <li key={`${copy}-${credential.title}`} aria-hidden={isCopy || undefined}>
+              <li key={`${copy}-${credential.id}`} aria-hidden={isCopy || undefined}>
                 <button
                   type="button"
                   className="credential-badge"
                   tabIndex={isCopy ? -1 : undefined}
                   onClick={(event) => openModal(credential, event.currentTarget)}
-                  aria-label={`${credential.title}. ${credential.issuer}${credential.year ? `, ${credential.year}` : ''}. Open details`}
+                  aria-label={format(t.education.badgeLabel, credential)}
                 >
                   <span className="credential-disc">
                     {/* The viewBox is fixed and the CSS scales it, so the curved
@@ -399,7 +404,7 @@ const Education = () => {
           type="button"
           className="carousel-arrow carousel-arrow-next"
           onClick={() => step(1)}
-          aria-label="Next certification"
+          aria-label={t.education.next}
         >
           <FaChevronRight aria-hidden="true" focusable="false" />
         </button>
@@ -412,9 +417,9 @@ const Education = () => {
           type="button"
           className="btn btn-secondary carousel-toggle"
           onClick={() => setPaused((wasPaused) => !wasPaused)}
-          aria-label={paused ? 'Resume the certifications carousel' : 'Pause the certifications carousel'}
+          aria-label={paused ? t.education.resumeLabel : t.education.pauseLabel}
         >
-          {paused ? 'Resume' : 'Pause'}
+          {paused ? t.education.resume : t.education.pause}
         </button>
       </div>
 
@@ -425,7 +430,7 @@ const Education = () => {
           onClose={closeModal}
           returnFocusTo={trigger}
         >
-          <p className="modal-paragraph">{openCredential.desc}</p>
+          <p className="modal-paragraph">{t.education.descriptions[openCredential.id]}</p>
           {/* The issuer's own badge, where it exists: inside the certificate
               its logo is permitted use, which is why it lives here and not on
               the disc outside. */}
@@ -433,7 +438,7 @@ const Education = () => {
             <img
               className={`credential-official-badge${openCredential.img ? '' : ' is-alone'}`}
               src={`${process.env.PUBLIC_URL}/${openCredential.badge}`}
-              alt={`${openCredential.issuer} official badge for ${openCredential.title}`}
+              alt={format(t.education.officialBadgeAlt, openCredential)}
               width={openCredential.badgeW}
               height={openCredential.badgeH}
               loading="lazy"
@@ -443,7 +448,7 @@ const Education = () => {
             <img
               className="credential-certificate"
               src={`${process.env.PUBLIC_URL}/${openCredential.img}`}
-              alt={`${openCredential.title} certificate`}
+              alt={format(t.education.certificateAlt, openCredential)}
               width={openCredential.w}
               height={openCredential.h}
               loading="lazy"

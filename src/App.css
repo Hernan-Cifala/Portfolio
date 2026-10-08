@@ -149,6 +149,8 @@ img {
 
 .header-right {
   margin-right: 3%;
+  display: flex;
+  align-items: center;
 }
 
 /* The display face and the margin the <h1> used to get from the browser, set
@@ -200,6 +202,40 @@ img {
   color: var(--primary);
 }
 
+/* Language switch. The active language is marked by an underline as well as by
+   colour, so the state does not rest on colour alone; aria-pressed carries it
+   for assistive technology. Hover changes the text only, like the nav.
+   The space before it is its own margin and not a gap on .header-right: on
+   mobile the nav is an empty flex item, and a gap would push the menu button. */
+.language-switch {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 2rem;
+}
+
+.language-switch button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.language-switch button:hover {
+  color: var(--primary);
+}
+
+.language-switch button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--primary);
+}
+
 /* Tablet */
 @media (max-width: 768px) {
   .header {
@@ -223,6 +259,9 @@ img {
   }
   .nav-toggle {
     display: block;
+  }
+  .language-switch {
+    margin-left: 0.75rem;
   }
   /* Collapsed by default; the button toggles .open */
   .header-right nav ul {
@@ -951,7 +990,7 @@ img {
    column width and a row mixed one-line and two-line entries. balance evens
    out the two lines, so the second is not a single word. */
 .tool-line {
-  margin: 0;
+  margin: 0.35rem 0 0;
   max-width: 19rem;
   text-wrap: balance;
   color: var(--ink-muted);
@@ -1118,9 +1157,11 @@ img {
   margin: 0 0 1rem;
 }
 
+/* pretty keeps the last line from holding a single word, as in About. */
 .modal-paragraph {
   font-size: 1rem;
   margin-bottom: 1rem;
+  text-wrap: pretty;
 }
 
 /* Centred like the rest of the dialog, without the list's default indent. */
@@ -1164,6 +1205,12 @@ img {
    which would stretch the button to the full width; it sizes to its label. */
 .close-modal {
   align-self: center;
+}
+
+/* After the project links, Close gets extra room so it does not read as one
+   more link in the list. Without links (the certificate dialog) it stays put. */
+.modal-link + .close-modal {
+  margin-top: 0.75rem;
 }
 
 /* Tablet & Mobile */
