@@ -238,24 +238,17 @@ img {
 
 /* Tablet */
 @media (max-width: 768px) {
-  .header {
-    text-align: center;
-  }
   .header-left .site-name {
     font-size: 1.2rem;
   }
-  .header-right nav ul {
-    gap: 1.5rem;
-  }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
+/* Menu button up to 1024px: below that the name, four links and the language
+   switch do not fit on one line (the name broke into three lines and the menu
+   ran off the screen between 490 and 640px), and Spanish needs more room still. */
+@media (max-width: 1024px) {
   .header {
     text-align: left;
-  }
-  .header-left .site-name {
-    font-size: 1rem;
   }
   .nav-toggle {
     display: block;
@@ -284,6 +277,13 @@ img {
     width: 100%;
     padding: 0.75rem 0;
     text-align: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .header-left .site-name {
+    font-size: 1rem;
   }
 }
 
@@ -887,11 +887,12 @@ img {
   border-radius: 6px;
 }
 
-/* The issuer's official badge: small on purpose. It is proof, not decoration,
-   and it must not compete with the certificate below it. */
+/* The issuer's official badge: smaller than the certificate on purpose. It is
+   proof, not decoration, and it must not compete with the certificate below
+   it, but it has to stay legible next to it. */
 .credential-official-badge {
   display: block;
-  width: 96px;
+  width: 144px;
   height: auto;
   margin: 1rem auto 0;
 }
@@ -1033,34 +1034,45 @@ img {
   z-index: 2;
 }
 
+/* Same idea as the Stack: the cards share the grid's rows through subgrid, so
+   the title, subtitle, list and button of each card line up with the others,
+   and the tallest entry in a row sets it for all three. Grid items do not
+   collapse margins, so each part carries the full gap above it. */
 .projects-grid {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 0;
 }
 
 .project-column {
-  width: 100%;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
   padding: 1.5rem;
   /* No --surface fill: the subtitle below is --primary text, which fails on it. */
   border: 1px solid var(--line);
   border-radius: 20px;
 }
 
-.project-column h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+/* balance on the card texts keeps a single word from sitting alone on the
+   last line at any width. */
+.project-column h3 {
+  margin: 1.17rem 0 0;
+  text-wrap: balance;
 }
 
 .project-column p {
   font-size: 1rem;
   font-style: italic;
   color: var(--primary);
-  margin-bottom: 1rem;
+  margin: 1.17rem 0 0;
+  text-wrap: balance;
 }
 
 .project-column ul {
   list-style: none;
+  margin: 1rem 0 0;
   padding: 0;
   line-height: 1.6;
 }
@@ -1069,6 +1081,7 @@ img {
 .project-column li {
   font-size: 1rem;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* The bullet is generated, not typed into the text: a typed "•" is read out
@@ -1082,7 +1095,9 @@ img {
 
 /* Layout only: the look is .btn .btn-primary. */
 .read-more-button {
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
+  justify-self: center;
+  align-self: end;
 }
 
 .modal-overlay {
@@ -1215,10 +1230,15 @@ img {
 
 /* Tablet & Mobile */
 @media (max-width: 768px) {
+  /* One card per row: nothing to line up across, so each card is its own grid
+     and the gap goes back between the cards. */
   .projects-grid {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+  .project-column {
+    grid-row: auto;
+    grid-template-rows: auto;
   }
   .modal-content {
     width: 80%;

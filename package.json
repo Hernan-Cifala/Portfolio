@@ -12,6 +12,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node write-language-pages.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "check-deploy": "node -e \"const git = (c) => require('child_process').execSync('git ' + c).toString().trim(); const branch = git('branch --show-current'); if (branch !== 'master') { console.error('Deploy blocked: on branch ' + branch + ', deploys only go out from master.'); process.exit(1); } if (git('status --porcelain')) { console.error('Deploy blocked: uncommitted changes would be published without being in the repo.'); process.exit(1); }\"",

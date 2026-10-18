@@ -8,8 +8,13 @@
 // What does not change with the language stays in the components: names of
 // people, companies, tools and credentials, URLs, the email address and figures.
 const en = {
+  // The title goes to the tab, search results and link previews; the description
+  // to search results and link previews only. public/index.html carries the
+  // English pair for the root page (a test keeps them equal), and the build
+  // writes the Spanish pair into the /es/ page.
   meta: {
-    title: 'Hernán Cifalá | LowCode Web Developer'
+    title: 'Hernán Cifalá | LowCode Web Developer',
+    description: 'Hernán Cifalá, LowCode web developer. Wix Studio sites, Make automations and AI-augmented development, built end to end.'
   },
   skipLink: 'Skip to content',
   header: {
@@ -180,11 +185,11 @@ const en = {
       makeIntermediate: 'Intermediate automation scenarios in Make, the tool behind client automations.',
       wixVelo: 'The JavaScript layer for custom code, CMS logic and APIs on Wix sites.',
       wixAccessibility: 'Building accessible websites, now also checked automatically against WCAG.',
-      codoACodo: '208-hour web development program focused on JavaScript and Node.js.',
+      codoACodo: '208-hour Node.js and Express program, with an online store built as a team.',
       chatgptPrompting: 'Prompting language models from code to summarize, extract and transform text.',
-      fccJavascript: 'JavaScript fundamentals, algorithms and data structures, over 300 hours.',
+      fccJavascript: 'JavaScript fundamentals, algorithms and data structures, about 300 hours.',
       fccResponsive: '300-hour program in HTML and CSS, focused on responsive layouts.',
-      argentinaPrograma: 'National training program, on its junior web development track.',
+      argentinaPrograma: 'Junior track in Angular and Spring Boot. The Legacy Portfolio was its final project.',
       googleDataAnalytics: 'Eight-course data analysis program; the ad campaign case study in Projects came from it.',
       cambridgeFce: 'Upper-intermediate exam at CEFR level B2, passed at Grade B with a score of 176.'
     }

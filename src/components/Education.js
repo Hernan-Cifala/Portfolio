@@ -69,8 +69,8 @@ const credentials = [
     w: 1650,
     h: 1275,
     badge: 'images/badges/Google Prompting Essentials Badge.png',
-    badgeW: 600,
-    badgeH: 600
+    badgeW: 580,
+    badgeH: 580
   },
   {
     id: 'wixStudio',
@@ -83,7 +83,7 @@ const credentials = [
   },
   {
     id: 'makeIntermediate',
-    title: 'Make Academy — Intermediate',
+    title: 'Make Academy: Intermediate',
     issuer: 'Make',
     year: '2025',
     badge: 'images/badges/Make Intermediate Badge.png',

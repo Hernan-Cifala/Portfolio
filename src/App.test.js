@@ -2,11 +2,12 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 import en from './i18n/en';
 import es from './i18n/es';
-import { format, missingKeys, unexpectedKeys } from './i18n';
+import { format, languageFromPath, missingKeys, pathForLanguage, unexpectedKeys } from './i18n';
 
 afterEach(() => {
   window.localStorage.clear();
   document.documentElement.lang = 'en';
+  window.history.replaceState(null, '', '/');
 });
 
 describe('Dictionaries', () => {
@@ -55,6 +56,42 @@ describe('Language switch', () => {
     expect(screen.getByRole('button', { name: /^ES, Español$/ })).toHaveAttribute('lang', 'es');
     expect(screen.getByRole('button', { name: /^EN, English$/ })).toHaveAttribute('lang', 'en');
   });
+
+  test('the /es/ address opens in Spanish, ahead of a stored choice', () => {
+    window.localStorage.setItem('portfolio-language', 'en');
+    window.history.replaceState(null, '', '/es/');
+    render(<App />);
+    expect(document.documentElement.lang).toBe('es');
+  });
+
+  test('the address follows the language, keeping the section', () => {
+    window.history.replaceState(null, '', '/#projects');
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /^ES, Español$/ }));
+    expect(window.location.pathname + window.location.hash).toBe('/es/#projects');
+    fireEvent.click(screen.getByRole('button', { name: /^EN, English$/ }));
+    expect(window.location.pathname + window.location.hash).toBe('/#projects');
+  });
+
+  test('maps addresses and languages both ways', () => {
+    expect(languageFromPath('/es/')).toBe('es');
+    expect(languageFromPath('/es')).toBe('es');
+    expect(languageFromPath('/')).toBe('en');
+    expect(languageFromPath('/escape/')).toBe('en');
+    expect(pathForLanguage('es')).toBe('/es/');
+    expect(pathForLanguage('en')).toBe('/');
+  });
+
+  test('public/index.html carries the English title and description of the dictionary', () => {
+    // The root page is plain HTML, read before any script runs: if it drifted
+    // from en.js, search results would say something the site no longer does.
+    const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'index.html'), 'utf8');
+    const attr = (pattern) => html.match(pattern)?.[1];
+    expect(attr(/<title>([^<]*)<\/title>/)).toBe(en.meta.title);
+    expect(attr(/property="og:title" content="([^"]*)"/)).toBe(en.meta.title);
+    expect(attr(/name="description"\s+content="([^"]*)"/)).toBe(en.meta.description);
+    expect(attr(/property="og:description"\s+content="([^"]*)"/)).toBe(en.meta.description);
+  });
 });
 
 describe('App shell', () => {
@@ -80,6 +117,16 @@ describe('App shell', () => {
   test('exposes a single main landmark', () => {
     render(<App />);
     expect(screen.getByRole('main')).toBeInTheDocument();
+  });
+
+  test('Escape closes the menu and returns focus to its button', () => {
+    render(<App />);
+    const toggle = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
   });
 });
 

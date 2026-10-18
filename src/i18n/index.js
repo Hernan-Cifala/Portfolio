@@ -75,13 +75,28 @@ const writeStored = (language) => {
   }
 };
 
+// Each language has its own address: English at the root, Spanish under /es/.
+// The build writes a second page there with the Spanish title, description and
+// link preview, which is what search engines and link previews read, since
+// they do not run the script that switches the texts.
+const BASE = process.env.PUBLIC_URL || '';
+
+export const languageFromPath = (pathname) =>
+  pathname === `${BASE}/es` || pathname.startsWith(`${BASE}/es/`) ? 'es' : DEFAULT_LANGUAGE;
+
+export const pathForLanguage = (language) => `${BASE}/${language === DEFAULT_LANGUAGE ? '' : `${language}/`}`;
+
 // Resolved before the first render, in the state initializer, so the page is
-// never painted in one language and then repainted in the other. An explicit
-// choice wins over the browser language. The browser language only counts once
-// the Spanish texts are complete: until then a Spanish-language browser would
-// land on a half-translated page by default.
+// never painted in one language and then repainted in the other. The address
+// comes first: a link to /es/ has to open in Spanish. Then an explicit choice,
+// then the browser language, which only counts once the Spanish texts are
+// complete: until then a Spanish-language browser would land on a
+// half-translated page by default.
 const initialLanguage = () => {
   if (!SWITCH_ENABLED) return DEFAULT_LANGUAGE;
+  if (languageFromPath(window.location.pathname) !== DEFAULT_LANGUAGE) {
+    return languageFromPath(window.location.pathname);
+  }
   const stored = readStored();
   if (LANGUAGES.includes(stored)) return stored;
   if (SPANISH_COMPLETE) {
@@ -113,6 +128,17 @@ export const LanguageProvider = ({ children }) => {
     document.documentElement.lang = language;
     document.title = t.meta.title;
   }, [language, t]);
+
+  // The address follows the language, so a reload or a shared link opens in the
+  // language on screen. replaceState and not pushState: switching language is not
+  // a step the back button should undo. The #section part is kept.
+  useLayoutEffect(() => {
+    if (!SWITCH_ENABLED) return;
+    const target = pathForLanguage(language);
+    if (window.location.pathname !== target) {
+      window.history.replaceState(window.history.state, '', `${target}${window.location.search}${window.location.hash}`);
+    }
+  }, [language]);
 
   // Development only: a missing translation is a fallback to English, and a
   // fallback nobody hears about looks like a finished page.

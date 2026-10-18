@@ -1,5 +1,5 @@
 // src/components/Header.js
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import { useLanguage } from '../i18n';
 import LanguageSwitch from './LanguageSwitch';
@@ -11,6 +11,20 @@ const Header = () => {
   // The links are the only navigation the site has, so on mobile they collapse
   // into this menu instead of being hidden.
   const closeMenu = () => setMenuOpen(false);
+  const toggleRef = useRef(null);
+
+  // Escape closes the open menu and hands focus back to the button that opened
+  // it, so a keyboard user is not left inside a list that just disappeared.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="header">
@@ -21,6 +35,7 @@ const Header = () => {
       </div>
       <div className="header-right">
         <button
+          ref={toggleRef}
           type="button"
           className="nav-toggle"
           aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
