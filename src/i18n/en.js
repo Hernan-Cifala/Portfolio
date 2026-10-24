@@ -40,10 +40,10 @@ const en = {
   stats: {
     label: 'In numbers',
     items: {
-      wixSites: 'Wix sites delivered since 2023',
+      wixSites: 'Wix websites delivered since 2023',
       automations: 'Years of automations running live',
       demos: 'Site demos built with an AI pipeline',
-      checks: 'Automated checks for websites and code'
+      checks: 'Automated checks for sites and code'
     }
   },
   about: {

@@ -320,7 +320,9 @@ img {
   text-wrap: balance;
 }
 
-/* The accent reads as text only on --bg, which is exactly where the hero sits. */
+/* The accent reads as text only on --bg, which is exactly where the hero sits.
+   balance splits a wrapped eyebrow into even lines instead of leaving the last
+   word alone on the second. */
 .hero-eyebrow {
   font-family: var(--font-accent);
   font-size: var(--font-size-small);
@@ -328,15 +330,19 @@ img {
   text-transform: uppercase;
   color: var(--primary);
   margin: 0 0 1.25rem;
+  text-wrap: balance;
 }
 
-/* 17px, in rem so it still follows the user's font-size setting. */
+/* 17px, in rem so it still follows the user's font-size setting. pretty keeps
+   a single word from ending up alone on the last line; browsers without it
+   just wrap as usual. */
 .hero-subtitle {
   font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--ink-muted);
   max-width: 52ch;
   margin: 1.5rem auto 0;
+  text-wrap: pretty;
 }
 
 /* The stack as plain words split by dots, in the eyebrow's colour: --primary,
@@ -391,7 +397,8 @@ img {
   padding: 2.5rem 3%;
 }
 
-/* Four in a row on desktop, two by two from tablet down. */
+/* Four in a row on desktop, two by two up to 900px: between 768 and 900, four
+   columns are too narrow and a row mixes two-line and three-line labels. */
 .stats-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -419,15 +426,19 @@ img {
 }
 
 /* balance evens out the lines, so a label that wraps does not leave one
-   word alone on the second. Browsers without it just wrap as usual. */
+   word alone on the second. Browsers without it just wrap as usual. The cap
+   makes every label break into two lines in wide columns too, so the labels
+   of a row end at the same height. */
 .stat-label {
+  max-width: 13em;
+  margin-inline: auto;
   font-size: var(--font-size-small);
   line-height: 1.4;
   color: var(--on-cta-muted);
   text-wrap: balance;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .stats-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem 1rem;
@@ -890,9 +901,12 @@ img {
 /* The issuer's official badge: smaller than the certificate on purpose. It is
    proof, not decoration, and it must not compete with the certificate below
    it, but it has to stay legible next to it. */
+/* max-width keeps the badge inside the dialog on phones, where a fixed width
+   wider than the content box scrolled it sideways. */
 .credential-official-badge {
   display: block;
   width: 144px;
+  max-width: 100%;
   height: auto;
   margin: 1rem auto 0;
 }
@@ -1001,10 +1015,10 @@ img {
 
 /* Two groups per row, then one. A group below another needs air above its
    heading: the grid's row gap is sized for tools, not for groups. */
-/* Two groups per row up to 1220px and not just 1024: between the two, four
-   columns are too narrow and a row mixes one-line and two-line entries, which is
-   what the stack must never do. */
-@media (max-width: 1220px) {
+/* Two groups per row up to 1260px and not just 1024: between the two, four
+   columns are too narrow and a line breaks into three, which is what the stack
+   must never do. */
+@media (max-width: 1260px) {
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1013,7 +1027,9 @@ img {
   }
 }
 
-@media (max-width: 600px) {
+/* One group per row up to 640px, for the same reason: two columns are too
+   narrow just above 600. */
+@media (max-width: 640px) {
   .tools-grid {
     grid-template-columns: 1fr;
   }
@@ -1150,9 +1166,12 @@ img {
   border-radius: 4px;
 }
 
+/* balance splits a long credential name into even lines instead of leaving
+   its last word alone. */
 .modal-title {
   font-size: 1.5rem;
   margin-bottom: 0.5rem;
+  text-wrap: balance;
 }
 
 .modal-border {
@@ -1185,6 +1204,16 @@ img {
   margin: 0 0 1rem;
   padding: 0;
   line-height: 1.6;
+}
+
+/* balance and not pretty: on these short centred texts, one to four lines,
+   pretty still left a single word on the last line at phone widths. Not on the
+   project descriptions, which reach seven lines: past six, balance does
+   nothing in Chromium, and pretty is what keeps them clean. */
+.modal-subtitle,
+.credential-description,
+.modal-list li {
+  text-wrap: balance;
 }
 
 /* Stuck to the bottom of the dialog, so the way out is on screen whatever the

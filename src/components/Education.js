@@ -430,7 +430,7 @@ const Education = () => {
           onClose={closeModal}
           returnFocusTo={trigger}
         >
-          <p className="modal-paragraph">{t.education.descriptions[openCredential.id]}</p>
+          <p className="modal-paragraph credential-description">{t.education.descriptions[openCredential.id]}</p>
           {/* The issuer's own badge, where it exists: inside the certificate
               its logo is permitted use, which is why it lives here and not on
               the disc outside. */}
