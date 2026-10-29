@@ -52,6 +52,10 @@ const replaceOnce = (html, pattern, replacement, what) => {
 };
 
 const urls = { en: `${homepage}/`, es: `${homepage}/es/` };
+// One preview image per language, with the hero's own words in it; the alt
+// text repeats them.
+const images = { en: `${homepage}/og-image.png`, es: `${homepage}/og-image-es.png` };
+const imageAlt = (dictionary) => `Hernán Cifalá, ${dictionary.hero.eyebrow}. ${dictionary.hero.title}`;
 const alternates =
   `<link rel="alternate" hreflang="en" href="${urls.en}"/>` +
   `<link rel="alternate" hreflang="es" href="${urls.es}"/>` +
@@ -71,6 +75,8 @@ const localize = (html, dictionary, language) => {
   out = replaceOnce(out, /<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${escapeAttribute(meta.title)}"`, 'og:title');
   out = replaceOnce(out, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${escapeAttribute(meta.description)}"`, 'og:description');
   out = replaceOnce(out, /<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${urls[language]}"`, 'og:url');
+  out = replaceOnce(out, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${images[language]}"`, 'og:image');
+  out = replaceOnce(out, /<meta property="og:image:alt" content="[^"]*"/, `<meta property="og:image:alt" content="${escapeAttribute(imageAlt(dictionary))}"`, 'og:image:alt');
   return replaceOnce(out, /<\/head>/, `${alternates}</head>`, '</head>');
 };
 

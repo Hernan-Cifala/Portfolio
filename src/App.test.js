@@ -128,6 +128,18 @@ describe('App shell', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(toggle).toHaveFocus();
   });
+
+  test('the menu closes when focus leaves it, and not while it moves inside', () => {
+    render(<App />);
+    const toggle = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(toggle);
+    const [first, second] = within(screen.getByRole('navigation')).getAllByRole('link');
+    fireEvent.blur(toggle, { relatedTarget: first });
+    fireEvent.blur(first, { relatedTarget: second });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.blur(second, { relatedTarget: screen.getByRole('main') });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
 });
 
 describe('Education credentials', () => {

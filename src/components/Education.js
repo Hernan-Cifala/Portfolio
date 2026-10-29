@@ -268,12 +268,23 @@ const Education = () => {
   }, []);
 
   // Start centred on the first badge of the real set, before the first paint, so
-  // the page never shows the copies' starting edge.
+  // the page never shows the copies' starting edge. Safari can run this before the
+  // stylesheet applies: the badges are still stacked, nothing overflows and the
+  // scroll is lost, which left the track at its very start. Then it waits for
+  // 'load', when the styles are in.
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
-    centreOn(track, credentials.length * REAL, 'instant');
-    markCentre(track);
+    if (!track) return undefined;
+    const start = () => {
+      centreOn(track, credentials.length * REAL, 'instant');
+      markCentre(track);
+    };
+    if (track.scrollWidth > track.clientWidth) {
+      start();
+      return undefined;
+    }
+    window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
   }, []);
 
   // Once a scroll settles on a copy, move to the same badge in the real set. On a
@@ -322,6 +333,16 @@ const Education = () => {
 
   const closeModal = useCallback(() => setOpenCredential(null), []);
 
+  // Tabbing onto a badge centres it, the way the arrows do. Left to itself the
+  // browser does not scroll an element that is already partly in view, so every
+  // other badge took focus with only its edge showing, and dimmed. Pointer focus
+  // is left alone: a click opens the dialog without moving the track first.
+  const centreOnKeyboardFocus = (button, position) => {
+    const track = trackRef.current;
+    if (!track || !button.matches(':focus-visible')) return;
+    centreOn(track, position, prefersReducedMotion() ? 'auto' : 'smooth');
+  };
+
   return (
     <section className="education">
       <h2>{t.education.heading}</h2>
@@ -368,6 +389,7 @@ const Education = () => {
                   className="credential-badge"
                   tabIndex={isCopy ? -1 : undefined}
                   onClick={(event) => openModal(credential, event.currentTarget)}
+                  onFocus={(event) => centreOnKeyboardFocus(event.currentTarget, position)}
                   aria-label={format(t.education.badgeLabel, credential)}
                 >
                   <span className="credential-disc">

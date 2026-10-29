@@ -30,9 +30,9 @@ const About = () => {
                 appearing, and without it in the name nobody else does. The
                 mailto says "email app" and not "new tab", which is what it
                 actually does. */}
-            <a href="mailto:hernan.cifala@gmail.com" aria-label={t.about.emailLabel}><FaEnvelope /></a>
-            <a href="https://www.linkedin.com/in/hernan-cifala/" target="_blank" rel="noopener noreferrer" aria-label={t.about.linkedinLabel}><FaLinkedin /></a>
-            <a href="https://github.com/Hernan-Cifala" target="_blank" rel="noopener noreferrer" aria-label={t.about.githubLabel}><FaGithub /></a>
+            <a href="mailto:hernan.cifala@gmail.com" aria-label={t.about.emailLabel}><FaEnvelope aria-hidden="true" focusable="false" /></a>
+            <a href="https://www.linkedin.com/in/hernan-cifala/" target="_blank" rel="noopener noreferrer" aria-label={t.about.linkedinLabel}><FaLinkedin aria-hidden="true" focusable="false" /></a>
+            <a href="https://github.com/Hernan-Cifala" target="_blank" rel="noopener noreferrer" aria-label={t.about.githubLabel}><FaGithub aria-hidden="true" focusable="false" /></a>
           </div>
         </div>
 

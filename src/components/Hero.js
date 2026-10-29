@@ -17,6 +17,7 @@ const Hero = () => {
         <p className="hero-subtitle">{t.hero.subtitle}</p>
         {/* role="list" because list-style: none makes Safari stop announcing
             a <ul> as a list. */}
+        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
         <ul className="hero-chips" role="list" aria-label={t.hero.chipsLabel}>
           <li><span className="hero-chip">Wix Studio</span></li>
           <li><span className="hero-chip">Make</span></li>

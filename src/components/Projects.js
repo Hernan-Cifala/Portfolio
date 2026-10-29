@@ -60,6 +60,7 @@ const Projects = () => {
               <p>{text.shortDescription}</p>
               {/* role="list" because list-style: none makes Safari stop announcing
                   a <ul> as a list. */}
+              {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
               <ul role="list">
                 {text.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
@@ -89,6 +90,8 @@ const Projects = () => {
         >
           <p className="modal-paragraph">{currentText.description}</p>
           <h4 className="modal-list-title">{t.projects.accomplishments}</h4>
+          {/* role="list" for the same reason as the cards' lists. */}
+          {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
           <ul className="modal-list" role="list">
             {currentText.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>

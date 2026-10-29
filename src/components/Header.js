@@ -12,6 +12,16 @@ const Header = () => {
   // into this menu instead of being hidden.
   const closeMenu = () => setMenuOpen(false);
   const toggleRef = useRef(null);
+  const navRef = useRef(null);
+
+  // Focus that moves from the menu to anything outside it closes it: left open,
+  // the panel stayed over the page while the keyboard moved on. A blur with no
+  // new target (the window itself losing focus) leaves it as it is.
+  const closeOnFocusOut = (event) => {
+    const next = event.relatedTarget;
+    if (!next || next === toggleRef.current || navRef.current?.contains(next)) return;
+    setMenuOpen(false);
+  };
 
   // Escape closes the open menu and hands focus back to the button that opened
   // it, so a keyboard user is not left inside a list that just disappeared.
@@ -42,10 +52,13 @@ const Header = () => {
           aria-expanded={menuOpen}
           aria-controls="main-nav"
           onClick={() => setMenuOpen(!menuOpen)}
+          onBlur={closeOnFocusOut}
         >
-          {menuOpen ? <FaTimes /> : <FaBars />}
+          {menuOpen
+            ? <FaTimes aria-hidden="true" focusable="false" />
+            : <FaBars aria-hidden="true" focusable="false" />}
         </button>
-        <nav id="main-nav">
+        <nav id="main-nav" ref={navRef} onBlur={closeOnFocusOut}>
           <ul className={menuOpen ? 'open' : ''}>
             {/* Each link names the section it leads to: a generic label did not
                 say which section it opened. */}

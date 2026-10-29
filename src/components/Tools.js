@@ -65,6 +65,7 @@ const Tools = () => {
             <h3>{t.tools.groups[group.id]}</h3>
             {/* role="list" because list-style: none makes Safari stop announcing
                 a <ul> as a list. */}
+            {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
             <ul className="tool-list" role="list">
               {group.tools.map(({ id, Icon, name }) => (
                 <li key={id} className="tool-item">

@@ -19,6 +19,7 @@ const Stats = () => {
     <div className="stats-section">
       {/* role="list" because list-style: none makes Safari stop announcing
           a <ul> as a list. */}
+      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
       <ul className="stats-list" role="list" aria-label={t.stats.label}>
         {stats.map(({ id, value }) => (
           <li key={id} className="stat">

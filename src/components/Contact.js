@@ -25,6 +25,9 @@ const Contact = () => {
         </a>
         {/* The accessible names keep the visible word and add where the link
             opens, which sighted users get from the new tab appearing. */}
+        {/* role="list" because list-style: none makes Safari stop announcing
+            a <ul> as a list. */}
+        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
         <ul className="contact-links" role="list">
           <li>
             <a href="https://www.linkedin.com/in/hernan-cifala/" target="_blank" rel="noopener noreferrer" aria-label={t.contact.linkedinLabel}>

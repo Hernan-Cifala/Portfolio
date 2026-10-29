@@ -8,7 +8,7 @@ const es = {
   },
   skipLink: 'Saltar al contenido',
   header: {
-    siteName: 'Hernán Cifalá | Developer',
+    siteName: 'Hernán Cifalá | Desarrollador',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
@@ -21,28 +21,30 @@ const es = {
   },
   hero: {
     eyebrow: 'Desarrollador Web LowCode',
-    title: 'Sistemas que trabajan a tu favor.',
-    subtitle: 'En remoto desde 2023, con manejo de mi propio tiempo. Busco el problema real y reviso mi trabajo antes de que salga a producción.',
+    title: 'Armo sistemas que trabajan por vos.',
+    subtitle: 'En remoto desde 2023, manejando mi propio tiempo. Busco el problema real y reviso mi trabajo antes de publicarlo.',
     chipsLabel: 'Stack principal',
     primaryAction: 'Ver el trabajo',
-    secondaryAction: 'Contactar'
+    secondaryAction: 'Contactarme'
   },
   stats: {
     label: 'En números',
     items: {
-      wixSites: 'Sitios Wix hechos desde 2023',
-      automations: 'Años de flujos en producción',
+      wixSites: 'Sitios en Wix desde 2023',
+      automations: 'Años de flujos automáticos',
       demos: 'Demos de sitios creadas con IA',
-      checks: 'Verificadores de sitios y código'
+      checks: 'Controles de calidad automáticos'
     }
   },
   about: {
     heading: 'Sobre mí',
-    name: 'Hernán Cifalá | Developer',
+    // The word joiner is needed on top of the no-break space: "|" allows a break
+    // after it, and a no-break space alone does not prevent the break there.
+    name: 'Hernán Cifalá |⁠ Desarrollador',
     subheading: 'Cómo trabajo',
     paragraphs: [
-      'Desarrollo sitios web, automatizaciones y las herramientas de IA detrás de ellos. Desde 2023 trabajo en remoto en una empresa tecnológica de equipo cercano, donde los proyectos salen a producción y luego hay que mantenerlos en el tiempo.',
-      'Primero mido lo que existe: a veces, el trabajo real era arreglar lo que había. Luego verifico: escribí controles de accesibilidad, performance y responsive, y los apliqué a lo ya publicado.',
+      'Desarrollo sitios web, automatizaciones y las herramientas de IA que los sostienen. Desde 2023 trabajo en remoto en una empresa tecnológica de equipo cercano, donde los proyectos salen a producción y luego hay que mantenerlos.',
+      'Primero mido lo que existe: a veces, el trabajo real era arreglar lo que había. Luego verifico: escribí controles de accesibilidad, rendimiento y diseño responsive, y los apliqué a lo ya publicado.',
       'Y lo documento: qué se hizo, cómo y por qué, para que cualquiera lo siga. La IA acelera la redacción, pero reviso los datos y el tono antes de publicar.'
     ],
     emailLabel: 'Escribir a Hernán Cifalá (abre tu aplicación de correo)',

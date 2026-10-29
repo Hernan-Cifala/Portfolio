@@ -281,9 +281,18 @@ img {
 }
 
 /* Mobile */
+/* The longer Spanish role in the name ("Desarrollador") wrapped up to 400px.
+   Tighter spacing on the right and a slightly smaller name keep it on one line
+   from 355px; the language buttons stay 44px tall, only their width shrinks. */
 @media (max-width: 480px) {
   .header-left .site-name {
-    font-size: 1rem;
+    font-size: 0.9375rem;
+  }
+  .language-switch {
+    margin-left: 0.25rem;
+  }
+  .language-switch button {
+    min-width: 2.25rem;
   }
 }
 
@@ -1028,10 +1037,15 @@ img {
 }
 
 /* One group per row up to 640px, for the same reason: two columns are too
-   narrow just above 600. */
+   narrow just above 600. The column is as wide as the text actually runs and
+   centred: at full width the entries sat on the left with the rest of the row
+   empty. balance leaves every line well short of its 19rem cap — the widest
+   entry runs 266px from the column edge — so 17.5rem keeps every break where
+   it was. */
 @media (max-width: 640px) {
   .tools-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 17.5rem);
+    justify-content: center;
   }
   .tools-column:nth-child(n + 2) h3 {
     margin-top: 1.5rem;
