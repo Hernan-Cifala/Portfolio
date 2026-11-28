@@ -32,7 +32,7 @@ const en = {
   hero: {
     eyebrow: 'LowCode Web Developer',
     title: 'Building systems that work for you.',
-    subtitle: 'Remote since 2023, managing my own time. I look for the real problem and check my work before it goes live.',
+    subtitle: 'Three years working remotely, managing my own time. I look for the real problem and check my work before it goes live.',
     chipsLabel: 'Main stack',
     primaryAction: 'See the work',
     secondaryAction: 'Get in touch'
@@ -40,7 +40,7 @@ const en = {
   stats: {
     label: 'In numbers',
     items: {
-      wixSites: 'Wix websites delivered since 2023',
+      wixSites: 'Wix websites worked on since 2023',
       automations: 'Years of automations running live',
       demos: 'Site demos built with an AI pipeline',
       checks: 'Automated checks for sites and code'
@@ -51,9 +51,9 @@ const en = {
     name: 'Hernán Cifalá | Developer',
     subheading: 'How I work',
     paragraphs: [
-      "I build websites, automations and the AI tooling behind them. Since 2023 I've worked remotely at a close-knit tech company, where projects ship to production and then have to be maintained.",
-      "Before building, I measure what's already there: more than once, the real job was fixing what existed. After building, I check: I wrote accessibility, performance and responsive layout checks, and ran them on work that was already live.",
-      'And I write it down: reports on what was built, how and why, for anyone to follow. AI speeds up drafting, but I check the facts and get the tone right before it goes out.'
+      "I develop websites, automations and the AI tooling behind them. For three years I worked at a close-knit tech company, where projects shipped to production and then had to be maintained. Almost everything I build comes down to solving, inside a closed platform, something that platform never planned for.",
+      "Before building, I measure what's already there: more than once, the real job was fixing what existed. Afterwards, I test: I wrote accessibility, performance and responsive layout checks, for new work and for sites already live.",
+      'And I write it down: reports on what was done, how and why, for anyone to follow. AI speeds up drafting, but I check the facts and get the tone right before it goes out.'
     ],
     emailLabel: 'Email Hernán Cifalá (opens your email app)',
     linkedinLabel: 'Hernán Cifalá on LinkedIn (opens in a new tab)',
@@ -62,20 +62,12 @@ const en = {
   experience: {
     heading: 'Experience',
     positions: {
-      aiAutomation: {
-        title: 'AI Automation Developer',
-        type: 'Part-time Remote',
-        dates: 'November 2026 – Present',
-        description: [
-          'Automations and development with AI at the core, built entirely with Claude Code.'
-        ]
-      },
       ssrLowCode: {
         title: 'Ssr. LowCode Developer',
         type: 'Part-time Remote',
-        dates: 'November 2024 – October 2026',
+        dates: 'November 2024 – November 2026',
         description: [
-          'Wix Studio and Velo sites, Make automations including an AI invoice pipeline, and AI-augmented development with Claude Code since June 2026.'
+          'Wix Studio and Velo sites, Make automations including an AI invoice pipeline, and AI-augmented development with Claude Code since June 2026, also for migrations to Wix from other platforms.'
         ]
       },
       juniorNoCode: {
@@ -146,14 +138,14 @@ const en = {
     },
     lines: {
       wixStudio: 'Sites built end to end, with the CMS and Velo code',
-      make: 'Integrations across Notion, Google Sheets and APIs',
+      make: 'Automated workflows across Notion, Google Sheets and APIs',
       uchat: 'WhatsApp templates and Slack alerts for errors',
-      notionDb: 'Databases that automations read from and write to',
+      notionDb: 'Tasks, projects and time, managed as a team',
       claudeCode: 'Internal tools, quality checks and site pipelines',
       llms: 'ChatGPT, Gemini, Claude: automations and daily tasks',
       python: 'Data scripts, written and run through Claude Code',
       playwright: 'Style extraction and visual verification of sites',
-      react: 'Component-based UIs, starting with this portfolio',
+      react: 'Component-based UIs, in this site and other projects',
       html: 'Semantic, accessible markup, audited against WCAG',
       css: "Custom styling beyond Wix's built-in design limits",
       javascript: 'Velo code: custom logic, CMS queries and API calls',
@@ -181,22 +173,25 @@ const en = {
       anthropicApi: 'Calling Claude from code through the Anthropic API, to build on the model directly.',
       agentSkills: 'Packaged instructions and resources that Claude loads for specific tasks.',
       googlePrompting: 'Writing effective prompts for everyday work with generative AI.',
-      wixStudio: 'Building and managing professional sites on Wix Studio, the platform for client work.',
-      makeIntermediate: 'Intermediate automation scenarios in Make, the tool behind client automations.',
+      wixStudio: 'Building and managing professional sites on Wix Studio, the platform I used for client work.',
+      makeIntermediate: 'Intermediate automation scenarios in Make, the tool behind the client automations I built.',
       wixVelo: 'The JavaScript layer for custom code, CMS logic and APIs on Wix sites.',
       wixAccessibility: 'Building accessible websites, now also checked automatically against WCAG.',
-      codoACodo: '208-hour Node.js and Express program, with an online store built as a team.',
+      codoACodo: '208-hour Node.js and Express program, with an online store built as a team. My part: the site structure, the responsive design and the views.',
       chatgptPrompting: 'Prompting language models from code to summarize, extract and transform text.',
       fccJavascript: 'JavaScript fundamentals, algorithms and data structures, about 300 hours.',
       fccResponsive: '300-hour program in HTML and CSS, focused on responsive layouts.',
-      argentinaPrograma: 'Junior track in Angular and Spring Boot. The Legacy Portfolio was its final project.',
-      googleDataAnalytics: 'Eight-course data analysis program; the ad campaign case study in Projects came from it.',
+      argentinaPrograma: 'Junior track in Angular and Spring Boot. The Legacy Portfolio was its final project, and I built it on my own.',
+      unityExpert: '120-hour university extension course, taken online. It follows the introductory level.',
+      unityIntro: '60-hour university extension course, taken online and passed with a grade of Excellent.',
+      seProgramar: 'First steps in programming from the Argentina Programa plan, covering basic concepts, before #YoProgramo.',
+      googleDataAnalytics: 'Eight-course data analysis program; the Sales Conversion Optimization project came from it.',
       cambridgeFce: 'Upper-intermediate exam at CEFR level B2, passed at Grade B with a score of 176.'
     }
   },
   contact: {
     heading: 'Contact',
-    lead: 'If something here caught your eye, reach me by email, or find me on LinkedIn. Always up for a conversation about web, automation and AI.',
+    lead: "If something here caught your eye, reach me by email, or find me on LinkedIn. I'm looking for my next role in AI-powered process automation and low-code web development.",
     emailLabel: 'Email {email} (opens your email app)',
     linkedinLabel: 'Hernán Cifalá on LinkedIn (opens in a new tab)',
     githubLabel: 'Hernán Cifalá on GitHub (opens in a new tab)'

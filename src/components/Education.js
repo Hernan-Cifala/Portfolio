@@ -77,6 +77,9 @@ const credentials = [
     title: 'Wix Studio Certified Developer',
     issuer: 'Wix',
     year: '2025',
+    img: 'images/Wix Studio Certified Developer Certificate.png',
+    w: 2106,
+    h: 1166,
     badge: 'images/badges/Wix Studio Badge.png',
     badgeW: 451,
     badgeH: 451
@@ -116,7 +119,7 @@ const credentials = [
   },
   {
     id: 'codoACodo',
-    title: 'Codo a Codo',
+    title: 'Codo a Codo 4.0',
     issuer: 'GCBA',
     year: '2024',
     img: 'images/Codo a Codo Certificate.jpg',
@@ -154,12 +157,39 @@ const credentials = [
   },
   {
     id: 'argentinaPrograma',
-    title: 'Argentina Programa',
+    title: 'Argentina Programa 4.0: #YoProgramo',
     issuer: 'INTI',
     year: '2023',
     img: 'images/Argentina Programa Certificate.jpg',
     w: 1949,
     h: 1241
+  },
+  {
+    id: 'unityExpert',
+    title: 'Experto Universitario en Programación de Video Juegos con Unity',
+    issuer: 'UTN',
+    year: '2022',
+    img: 'images/Unity Experto Universitario Certificate.jpg',
+    w: 1754,
+    h: 1241
+  },
+  {
+    id: 'unityIntro',
+    title: 'Programación de Video Juegos con Unity: Nivel Inicial',
+    issuer: 'UTN',
+    year: '2022',
+    img: 'images/Unity Nivel Inicial Certificate.jpg',
+    w: 1754,
+    h: 1241
+  },
+  {
+    id: 'seProgramar',
+    title: 'Argentina Programa: #SéProgramar',
+    issuer: 'INTI · CESSI',
+    year: '2022',
+    img: 'images/Argentina Programa SeProgramar Certificate.jpg',
+    w: 1240,
+    h: 875
   },
   {
     id: 'googleDataAnalytics',
@@ -175,14 +205,19 @@ const credentials = [
   },
   {
     id: 'cambridgeFce',
-    title: 'First Certificate Exam in English',
+    title: 'First Certificate in English',
     issuer: 'Cambridge',
     year: '2016',
-    img: 'images/First Certificate Exam in English.jpg',
+    img: 'images/First Certificate in English.jpg',
     w: 1241,
     h: 709
   }
 ];
+
+// Past this many characters a name needs five lines or more in the disc and its
+// corners run into the curved issuer and year. Those names get a smaller size;
+// the threshold sits above the longest name that fits at the regular one (46).
+const LONG_NAME = 50;
 
 const AUTO_ADVANCE_MS = 4000;
 
@@ -415,7 +450,12 @@ const Education = () => {
                         </text>
                       )}
                     </svg>
-                    <span className="credential-name" aria-hidden="true">{credential.title}</span>
+                    <span
+                      className={`credential-name${credential.title.length > LONG_NAME ? ' is-long' : ''}`}
+                      aria-hidden="true"
+                    >
+                      {credential.title}
+                    </span>
                   </span>
                 </button>
               </li>

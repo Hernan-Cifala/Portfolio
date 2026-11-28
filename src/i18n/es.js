@@ -22,7 +22,7 @@ const es = {
   hero: {
     eyebrow: 'Desarrollador Web LowCode',
     title: 'Armo sistemas que trabajan por vos.',
-    subtitle: 'En remoto desde 2023, manejando mi propio tiempo. Busco el problema real y reviso mi trabajo antes de publicarlo.',
+    subtitle: 'Tres años trabajando en remoto, manejando mi propio tiempo. Busco el problema real y reviso mi trabajo antes de publicarlo.',
     chipsLabel: 'Stack principal',
     primaryAction: 'Ver el trabajo',
     secondaryAction: 'Contactarme'
@@ -30,10 +30,10 @@ const es = {
   stats: {
     label: 'En números',
     items: {
-      wixSites: 'Sitios en Wix desde 2023',
-      automations: 'Años de flujos automáticos',
-      demos: 'Demos de sitios creadas con IA',
-      checks: 'Controles de calidad automáticos'
+      wixSites: 'Sitios Wix trabajados desde 2023',
+      automations: 'Años de automatización activa',
+      demos: 'Demos de sitios con un pipeline de IA',
+      checks: 'Tests de calidad automáticos'
     }
   },
   about: {
@@ -43,9 +43,9 @@ const es = {
     name: 'Hernán Cifalá |⁠ Desarrollador',
     subheading: 'Cómo trabajo',
     paragraphs: [
-      'Desarrollo sitios web, automatizaciones y las herramientas de IA que los sostienen. Desde 2023 trabajo en remoto en una empresa tecnológica de equipo cercano, donde los proyectos salen a producción y luego hay que mantenerlos.',
-      'Primero mido lo que existe: a veces, el trabajo real era arreglar lo que había. Luego verifico: escribí controles de accesibilidad, rendimiento y diseño responsive, y los apliqué a lo ya publicado.',
-      'Y lo documento: qué se hizo, cómo y por qué, para que cualquiera lo siga. La IA acelera la redacción, pero reviso los datos y el tono antes de publicar.'
+      'Desarrollo sitios web, automatizaciones y las herramientas de IA que los sostienen. Durante tres años trabajé en una empresa tecnológica de equipo cercano, donde los proyectos salían a producción y luego había que mantenerlos. Casi todo lo que construyo consiste en resolver, dentro de una plataforma cerrada, algo que esa plataforma no tenía previsto.',
+      'Antes de construir, mido lo que ya existe: más de una vez, el trabajo real era arreglar lo que había. Después, lo pruebo: escribí controles de accesibilidad, rendimiento y diseño responsive, para trabajo nuevo y para sitios ya publicados.',
+      'Y lo dejo por escrito: reportes de qué se hizo, cómo y por qué, que cualquiera puede entender. La IA acelera la redacción, pero verifico los hechos y ajusto el tono antes de que salga.'
     ],
     emailLabel: 'Escribir a Hernán Cifalá (abre tu aplicación de correo)',
     linkedinLabel: 'Hernán Cifalá en LinkedIn (se abre en una pestaña nueva)',
@@ -54,20 +54,12 @@ const es = {
   experience: {
     heading: 'Experiencia',
     positions: {
-      aiAutomation: {
-        title: 'AI Automation Developer',
-        type: 'Jornada parcial en remoto',
-        dates: 'Noviembre 2026 – actualidad',
-        description: [
-          'Automatizaciones y desarrollo con la IA como eje, construidos íntegramente con Claude Code.'
-        ]
-      },
       ssrLowCode: {
         title: 'Ssr. LowCode Developer',
         type: 'Jornada parcial en remoto',
-        dates: 'Noviembre 2024 – octubre 2026',
+        dates: 'Noviembre 2024 – noviembre 2026',
         description: [
-          'Sitios en Wix Studio y Velo, automatizaciones en Make (entre ellas un pipeline de facturas con IA) y desarrollo potenciado por IA con Claude Code desde junio de 2026.'
+          'Sitios en Wix Studio y Velo, automatizaciones en Make que incluyen un pipeline de facturas con IA, y desarrollo potenciado por IA con Claude Code desde junio de 2026, también para migraciones a Wix desde otras plataformas.'
         ]
       },
       juniorNoCode: {
@@ -89,7 +81,7 @@ const es = {
       portfolio: {
         title: 'Portfolio',
         shortDescription: 'Sitio personal hecho en React',
-        description: 'El sitio en el que estás. Es el mejor lugar para ver mi evolución a lo largo de los años.',
+        description: 'El sitio en el que estás. Es el mejor lugar para ver mi crecimiento a lo largo de los años.',
         highlights: [
           'En línea desde noviembre de 2024',
           'Rediseñado con Claude Code',
@@ -116,7 +108,7 @@ const es = {
       salesConversion: {
         title: 'Sales Conversion Optimization',
         shortDescription: 'Caso de Google Data Analytics, 2022',
-        description: 'Al comparar el costo por conversión entre campañas, encontré que la inversión y las conversiones se correlacionan mucho más dentro del público correcto (r 0,58 → 0,82).',
+        description: 'Al comparar el costo por conversión entre campañas, encontré que la inversión publicitaria y las conversiones se correlacionan mucho más dentro del público adecuado (r 0,58 → 0,82).',
         highlights: [
           '1.143 anuncios de tres campañas',
           'Analizado con Excel, SQLite y R',
@@ -138,21 +130,21 @@ const es = {
     },
     lines: {
       wixStudio: 'Sitios de punta a punta, con el CMS y código Velo',
-      make: 'Integraciones entre Notion, Google Sheets y APIs',
+      make: 'Flujos automatizados entre Notion, Google Sheets y APIs',
       uchat: 'Plantillas de WhatsApp y alertas de errores a Slack',
-      notionDb: 'Bases que leen y escriben los escenarios de Make',
-      claudeCode: 'Herramientas, controles de calidad y pipelines',
+      notionDb: 'Tareas, proyectos y tiempos, gestionados en equipo',
+      claudeCode: 'Herramientas internas, control de calidad y pipelines web',
       llms: 'ChatGPT, Gemini, Claude: automatización y uso diario',
       python: 'Scripts de datos, escritos y ejecutados con Claude Code',
       playwright: 'Extracción de estilos y verificación visual de sitios',
-      react: 'Interfaces por componentes, empezando por este sitio',
+      react: 'Interfaces por componentes, en este sitio y otros proyectos',
       html: 'Marcado semántico y accesible, con auditoría WCAG',
       css: 'Estilos a medida, más allá de los límites de Wix',
       javascript: 'Código Velo: lógica, consultas al CMS y APIs',
       git: 'Versionado de código, de scripts y de documentos',
-      github: 'Repos públicos, archivados y deploys de sitios',
+      github: 'Repositorios públicos, archivados y deploys de sitios',
       figma: 'Diseños llevados a páginas, con tres breakpoints',
-      sql: 'Consultas a datos, como en el caso de las campañas'
+      sql: 'Consultas a bases de datos para analizar campañas'
     }
   },
   education: {
@@ -173,22 +165,25 @@ const es = {
       anthropicApi: 'Llamadas a Claude desde código con la API de Anthropic, para construir directamente sobre el modelo.',
       agentSkills: 'Instrucciones y recursos empaquetados que Claude carga para tareas específicas.',
       googlePrompting: 'Escritura de prompts efectivos para el trabajo diario con IA generativa.',
-      wixStudio: 'Creación y gestión de sitios profesionales en Wix Studio, la plataforma del trabajo con clientes.',
-      makeIntermediate: 'Escenarios de automatización intermedios en Make, la herramienta detrás de las automatizaciones para clientes.',
+      wixStudio: 'Creación y gestión de sitios profesionales en Wix Studio, la plataforma que usé para el trabajo con clientes.',
+      makeIntermediate: 'Escenarios de automatización intermedios en Make, la herramienta detrás de las automatizaciones que hice para clientes.',
       wixVelo: 'La capa de JavaScript para código a medida, lógica del CMS y APIs en sitios Wix.',
       wixAccessibility: 'Creación de sitios accesibles, hoy también verificados automáticamente con WCAG.',
-      codoACodo: 'Programa de 208 horas en Node.js y Express, con una tienda online hecha en equipo.',
+      codoACodo: 'Programa de 208 horas en Node.js y Express, con una tienda online hecha en equipo. Mi parte: la estructura del sitio, el diseño responsive y las vistas.',
       chatgptPrompting: 'Uso de modelos de lenguaje desde código para resumir, extraer y transformar texto.',
-      fccJavascript: 'Fundamentos de JavaScript, algoritmos y estructuras de datos, unas 300 horas.',
+      fccJavascript: 'Fundamentos de JavaScript, algoritmos y estructuras de datos, alrededor de 300 horas.',
       fccResponsive: 'Programa de 300 horas en HTML y CSS, centrado en diseños responsive.',
-      argentinaPrograma: 'Trayecto junior en Angular y Spring Boot. El Portfolio anterior fue su proyecto final.',
-      googleDataAnalytics: 'Programa de análisis de datos de ocho cursos; de él salió el caso de estudio de campañas de Proyectos.',
-      cambridgeFce: 'Examen de nivel intermedio alto, B2 del MCER, aprobado con Grade B y 176 puntos.'
+      argentinaPrograma: 'Trayecto junior en Angular y Spring Boot. El Portfolio anterior fue su proyecto final, y lo desarrollé solo.',
+      unityExpert: 'Curso de extensión universitaria de 120 horas, a distancia. Continúa el nivel inicial.',
+      unityIntro: 'Curso de extensión universitaria de 60 horas, a distancia, aprobado con nota Excelente.',
+      seProgramar: 'Primeros pasos en programación del plan Argentina Programa, con conceptos básicos, antes de #YoProgramo.',
+      googleDataAnalytics: 'Programa de análisis de datos de ocho cursos; de acá salió el proyecto Sales Conversion Optimization.',
+      cambridgeFce: 'Examen de nivel intermedio alto, B2 del MCER, aprobado con calificación B y 176 puntos.'
     }
   },
   contact: {
     heading: 'Contacto',
-    lead: 'Si algo de aquí te llamó la atención, el correo y LinkedIn están abiertos. Siempre dispuesto a conversar sobre web, automatización e IA.',
+    lead: 'Si algo de acá te llamó la atención, escribime por correo o encontrame en LinkedIn. Busco mi próximo puesto en automatización de procesos con IA y desarrollo web low-code.',
     emailLabel: 'Escribir a {email} (abre tu aplicación de correo)',
     linkedinLabel: 'Hernán Cifalá en LinkedIn (se abre en una pestaña nueva)',
     githubLabel: 'Hernán Cifalá en GitHub (se abre en una pestaña nueva)'

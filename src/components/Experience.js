@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n';
 // site used to show a single entry that paired the latest title with the first
 // start date, which hid the promotions. Title, type, dates and description live
 // in the dictionaries under these ids; a description is a list of paragraphs.
-const positionIds = ['aiAutomation', 'ssrLowCode', 'juniorNoCode'];
+const positionIds = ['ssrLowCode', 'juniorNoCode'];
 
 const Experience = () => {
   const { t } = useLanguage();

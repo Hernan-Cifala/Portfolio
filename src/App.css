@@ -437,11 +437,13 @@ img {
 /* balance evens out the lines, so a label that wraps does not leave one
    word alone on the second. Browsers without it just wrap as usual. The cap
    makes every label break into two lines in wide columns too, so the labels
-   of a row end at the same height. */
+   of a row end at the same height. Below about 390px the columns get too narrow
+   for the longest labels to stay on two lines, so the size follows the
+   viewport down to 13px; from there up it is the regular small size. */
 .stat-label {
   max-width: 13em;
   margin-inline: auto;
-  font-size: var(--font-size-small);
+  font-size: clamp(0.8125rem, 4.1vw, var(--font-size-small));
   line-height: 1.4;
   color: var(--on-cta-muted);
   text-wrap: balance;
@@ -546,6 +548,15 @@ img {
   width: 100%;
   max-width: 250px;
   border-radius: 50%;
+}
+
+/* Side by side, the photo column (photo, name and icons) sets the height the
+   text is held to. From 1250px, 280px keeps the visible About text within it
+   by about 3px at the narrowest width: a longer text needs a larger photo. */
+@media (min-width: 769px) {
+  .about-me-image img {
+    max-width: 280px;
+  }
 }
 
 .about-me-name {
@@ -707,7 +718,8 @@ img {
    curved below. --disc and --disc-name are the two pairs measured by testing
    every name line by line against the inner circle: at 212px the name fits at 16px, at 168px it fits at 13px. They
    are not interpolated -- an in-between size is untested, and the measurement
-   showed 190/14 already spills one of the sixteen.
+   showed 190/14 already spills one of the names. The longest names take 90% of
+   that size (.is-long, below).
    overflow-x: clip keeps a wide disc from pushing the document sideways on a
    narrow screen. clip and not hidden, because hidden would make this a scroll
    container and break the sticky positioning above. */
@@ -889,6 +901,12 @@ img {
   text-wrap: balance;
 }
 
+/* 90% keeps the longest names further from the curved text than the published
+   ones at both disc sizes, without dropping below 11px on phones. */
+.credential-name.is-long {
+  font-size: calc(var(--disc-name) * 0.9);
+}
+
 .credentials-controls {
   display: flex;
   justify-content: center;
@@ -1024,10 +1042,10 @@ img {
 
 /* Two groups per row, then one. A group below another needs air above its
    heading: the grid's row gap is sized for tools, not for groups. */
-/* Two groups per row up to 1260px and not just 1024: between the two, four
+/* Two groups per row up to 1279px and not just 1024: between the two, four
    columns are too narrow and a line breaks into three, which is what the stack
    must never do. */
-@media (max-width: 1260px) {
+@media (max-width: 1279px) {
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1233,16 +1251,21 @@ img {
 /* Stuck to the bottom of the dialog, so the way out is on screen whatever the
    content above is doing. On a 1280x700 screen a certificate pushes Close 93px
    past the edge, and the only way back would be a scroll inside a box that does
-   not look scrollable. */
+   not look scrollable.
+   It reaches the dialog's edges through negative margins equal to the dialog's
+   padding: stuck at bottom: 0, the padding below it left a strip where the
+   scrolled content showed through, and Close seemed to float over the
+   certificate. The top line marks it as a bar of its own. */
 .modal-footer {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin: 2rem auto 0;
+  margin: 2rem -1.5rem -1.5rem;
   position: sticky;
-  bottom: 0;
+  bottom: -1.5rem;
   background-color: var(--bg);
-  padding: 1rem 0;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 /* The hover goes to --ink and not to a darker blue: a darker shade of the

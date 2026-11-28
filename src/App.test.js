@@ -148,7 +148,7 @@ describe('Education credentials', () => {
   test('renders one badge per credential', () => {
     render(<App />);
     const track = screen.getByRole('list', { name: 'Certifications' });
-    expect(within(track).getAllByRole('button')).toHaveLength(16);
+    expect(within(track).getAllByRole('button')).toHaveLength(19);
   });
 
   test('has no category menu', () => {
@@ -201,7 +201,7 @@ describe('Education credentials', () => {
     ).toBeInTheDocument();
     fireEvent.keyDown(document, { key: 'Escape' });
 
-    fireEvent.click(screen.getByRole('button', { name: /Codo a Codo\. GCBA, 2024/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Codo a Codo 4\.0\. GCBA, 2024/i }));
     expect(
       within(screen.getByRole('dialog')).queryByAltText(/official badge/i)
     ).not.toBeInTheDocument();
