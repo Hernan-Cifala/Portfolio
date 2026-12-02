@@ -74,10 +74,54 @@ const es = {
   },
   projects: {
     heading: 'Proyectos',
+    groups: {
+      metodica: 'Sitios hechos en Metódica',
+      personal: 'Proyectos personales'
+    },
+    screenshotAlt: 'Página de inicio de {title}',
     readMore: 'Leer más...',
     readMoreLabel: 'Leer más sobre {title}',
     accomplishments: 'Logros:',
     items: {
+      ajeUruguay: {
+        title: 'AJE Uruguay',
+        shortDescription: 'Asociación de jóvenes empresarios, 2026',
+        description: 'Hecho en Wix Studio en dos fases. La primera fue un campus virtual con cursos gratuitos. La segunda sumó el sitio institucional de la asociación al campus ya en línea, a partir de una maqueta que hice con herramientas de IA. En la segunda usé Claude Code para modelar y cargar por API las colecciones del CMS, y para las redirecciones del sitio anterior en WordPress.',
+        highlights: [
+          'Campus virtual con cursos gratuitos',
+          'Maqueta del sitio hecha con IA',
+          'Redirecciones del WordPress anterior'
+        ],
+        links: {
+          site: 'Ver el sitio'
+        }
+      },
+      inmobiliariaMignone: {
+        title: 'Inmobiliaria Mignone',
+        shortDescription: 'Inmobiliaria en Uruguay, 2026',
+        description: 'Desarrollado de cero en Wix Studio, con un buscador hecho con código en Velo: sus múltiples filtros se cargan dinámicamente según las propiedades del CMS. Usé Claude Code para cargar por API el catálogo de propiedades, y para crear y testear un data hook que simplifica lo que el cliente tiene que cargar en cada propiedad. El trabajo también incluyó redirigir las URLs anteriores, capacitar al cliente y darle soporte después del lanzamiento.',
+        highlights: [
+          'Buscador de propiedades en Velo',
+          'Catálogo cargado por API',
+          'Data hook que simplifica la carga'
+        ],
+        links: {
+          site: 'Ver el sitio'
+        }
+      },
+      rebelNuts: {
+        title: 'Rebel Nuts',
+        shortDescription: 'Snacks plant‑based, 2025–2026',
+        description: 'El sitio más desafiante que desarrollé. Está hecho en Wix Studio y, en escritorio, la página de inicio se recorre hacia el costado en un loop infinito, con una barra que muestra dónde estás y te lleva a cada sección. Implementé animaciones, efectos e interacciones en todo el sitio: secciones de ingredientes y de blog que se recorren en vertical con flechas, filas de etiquetas en bucle infinito que se pausan de a una y muestran un tooltip al pasar el mouse, preguntas frecuentes cargadas desde el CMS con un personaje por producto que se anima al pasar el mouse y al hacer clic, y un formulario de contacto con botones que inician el mensaje según el motivo. La página de la tienda está hecha con código en lugar del componente base de Wix Stores, para lograr un diseño personalizado: muestra los productos de la app y se conecta con su proceso de compra habitual.',
+        highlights: [
+          'Scroll horizontal con loop infinito',
+          'Página de tienda hecha con código',
+          'Animaciones y efectos a medida'
+        ],
+        links: {
+          site: 'Ver el sitio'
+        }
+      },
       portfolio: {
         title: 'Portfolio',
         shortDescription: 'Sitio personal hecho en React',

@@ -2,30 +2,60 @@ import React, { useCallback, useState } from 'react';
 import Modal from './Modal';
 import { format, useLanguage } from '../i18n';
 
-// What stays the same in every language: the order of the cards and where each
-// link goes. Every text, link labels included, lives in the dictionaries under
-// the same ids.
-const projects = [
+// What stays the same in every language: the groups, the order of the cards, the
+// screenshots and where each link goes. Every text, link labels included, lives in
+// the dictionaries under the same ids.
+const groups = [
   {
-    id: 'portfolio',
-    links: [
-      { id: 'code', url: 'https://github.com/Hernan-Cifala/Portfolio' }
+    id: 'metodica',
+    projects: [
+      {
+        id: 'ajeUruguay',
+        links: [
+          { id: 'site', url: 'https://www.aje.org.uy' }
+        ]
+      },
+      {
+        id: 'inmobiliariaMignone',
+        links: [
+          { id: 'site', url: 'https://www.inmobiliariamignone.com' }
+        ]
+      },
+      {
+        id: 'rebelNuts',
+        links: [
+          { id: 'site', url: 'https://www.rebelnuts.uy' }
+        ]
+      },
     ]
   },
   {
-    id: 'legacyPortfolio',
-    links: [
-      { id: 'frontEnd', url: 'https://github.com/Hernan-Cifala/FrontEnd' },
-      { id: 'backEnd', url: 'https://github.com/Hernan-Cifala/BackEnd' }
-    ]
-  },
-  {
-    id: 'salesConversion',
-    links: [
-      { id: 'presentation', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQi6UNHhQQOpr8hEIs0VIBx-JvT4fJ1dt4d8nBA8lBNjbRpzId4eUqAbQQ3cLXSaw/pub?start=false&loop=false&delayms=3000' }
+    id: 'personal',
+    projects: [
+      {
+        id: 'portfolio',
+        links: [
+          { id: 'code', url: 'https://github.com/Hernan-Cifala/Portfolio' }
+        ]
+      },
+      {
+        id: 'legacyPortfolio',
+        links: [
+          { id: 'frontEnd', url: 'https://github.com/Hernan-Cifala/FrontEnd' },
+          { id: 'backEnd', url: 'https://github.com/Hernan-Cifala/BackEnd' }
+        ]
+      },
+      {
+        id: 'salesConversion',
+        links: [
+          { id: 'presentation', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQi6UNHhQQOpr8hEIs0VIBx-JvT4fJ1dt4d8nBA8lBNjbRpzId4eUqAbQQ3cLXSaw/pub?start=false&loop=false&delayms=3000' }
+        ]
+      },
     ]
   },
 ];
+
+const projects = groups.flatMap((group) => group.projects);
 
 const Projects = () => {
   const { t } = useLanguage();
@@ -51,34 +81,49 @@ const Projects = () => {
   return (
     <section className="projects-section" id="projects">
       <h2 className="projects-title">{t.projects.heading}</h2>
-      <div className="projects-grid">
-        {projects.map(({ id }) => {
-          const text = t.projects.items[id];
-          return (
-            <div key={id} className="project-column">
-              <h3>{text.title}</h3>
-              <p>{text.shortDescription}</p>
-              {/* role="list" because list-style: none makes Safari stop announcing
-                  a <ul> as a list. */}
-              {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
-              <ul role="list">
-                {text.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-              {/* Every card renders the same visible label, so the accessible name
-                  carries the project title to keep the buttons distinguishable. */}
-              <button
-                onClick={(e) => openModal(id, e.currentTarget)}
-                className="btn btn-primary read-more-button"
-                aria-label={format(t.projects.readMoreLabel, { title: text.title })}
-              >
-                {t.projects.readMore}
-              </button>
-            </div>
-          );
-        })}
-      </div>
+      {groups.map((group) => (
+        <div key={group.id} className="projects-group">
+          <h3 className="projects-group-title">{t.projects.groups[group.id]}</h3>
+          <div className="projects-grid">
+            {group.projects.map(({ id, screenshot }) => {
+              const text = t.projects.items[id];
+              return (
+                <div key={id} className={screenshot ? 'project-column has-screenshot' : 'project-column'}>
+                  {screenshot && (
+                    <img
+                      className="project-screenshot"
+                      src={`${process.env.PUBLIC_URL}/images/projects/${encodeURIComponent(screenshot)}`}
+                      alt={format(t.projects.screenshotAlt, { title: text.title })}
+                      width="1000"
+                      height="625"
+                      loading="lazy"
+                    />
+                  )}
+                  <h4>{text.title}</h4>
+                  <p>{text.shortDescription}</p>
+                  {/* role="list" because list-style: none makes Safari stop announcing
+                      a <ul> as a list. */}
+                  {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+                  <ul role="list">
+                    {text.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  {/* Every card renders the same visible label, so the accessible name
+                      carries the project title to keep the buttons distinguishable. */}
+                  <button
+                    onClick={(e) => openModal(id, e.currentTarget)}
+                    className="btn btn-primary read-more-button"
+                    aria-label={format(t.projects.readMoreLabel, { title: text.title })}
+                  >
+                    {t.projects.readMore}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
 
       {current && (
         <Modal

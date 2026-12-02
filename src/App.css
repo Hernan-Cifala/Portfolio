@@ -1103,10 +1103,38 @@ img {
   border-radius: 20px;
 }
 
+/* A screenshot takes one more of the shared rows. */
+.project-column.has-screenshot {
+  grid-row: span 5;
+}
+
+.projects-group + .projects-group {
+  margin-top: 3rem;
+}
+
+.projects-group-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+/* Same ratio as the files, so nothing is cropped and the space is held before
+   the image loads. */
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
 /* balance on the card texts keeps a single word from sitting alone on the
    last line at any width. */
-.project-column h3 {
+.project-column h4 {
   margin: 1.17rem 0 0;
+  font-size: 1.17rem;
   text-wrap: balance;
 }
 
@@ -1302,7 +1330,8 @@ img {
     grid-template-columns: 1fr;
     row-gap: 1.5rem;
   }
-  .project-column {
+  .project-column,
+  .project-column.has-screenshot {
     grid-row: auto;
     grid-template-rows: auto;
   }

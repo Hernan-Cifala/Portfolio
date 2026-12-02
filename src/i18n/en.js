@@ -82,10 +82,54 @@ const en = {
   },
   projects: {
     heading: 'Projects',
+    groups: {
+      metodica: 'Sites built at Metódica',
+      personal: 'Personal projects'
+    },
+    screenshotAlt: 'Home page of {title}',
     readMore: 'Read more...',
     readMoreLabel: 'Read more about {title}',
     accomplishments: 'Accomplishments:',
     items: {
+      ajeUruguay: {
+        title: 'AJE Uruguay',
+        shortDescription: "Young entrepreneurs' association, 2026",
+        description: "Built in Wix Studio in two phases. The first was a virtual campus with free courses. The second added the association's institutional site to the live campus, from a mockup I made with AI tools. In the second, I used Claude Code to model and load the CMS collections by API, and for the redirects from the old WordPress site.",
+        highlights: [
+          'Virtual campus with free courses',
+          'Site mockup made with AI',
+          'Redirects from the old WordPress site'
+        ],
+        links: {
+          site: 'Visit the Site'
+        }
+      },
+      inmobiliariaMignone: {
+        title: 'Inmobiliaria Mignone',
+        shortDescription: 'Real estate agency in Uruguay, 2026',
+        description: 'Developed from scratch in Wix Studio, with a property search coded in Velo: its multiple filters load dynamically from the properties in the CMS. I used Claude Code to load the property catalog by API, and to create and test a data hook that simplifies what the client has to enter for each property. The work also included redirecting the old URLs, training the client and supporting them after launch.',
+        highlights: [
+          'Custom property search in Velo',
+          'Catalog loaded by API',
+          'Data hook that simplifies CMS entry'
+        ],
+        links: {
+          site: 'Visit the Site'
+        }
+      },
+      rebelNuts: {
+        title: 'Rebel Nuts',
+        shortDescription: 'Plant‑based snack brand, 2025–2026',
+        description: "The most challenging site I've built. It was made in Wix Studio and, on desktop, the home page scrolls sideways in an infinite loop, with a bar that shows where you are and takes you to each section. I developed animations, effects and interactions across the site: ingredient and blog sections browsed vertically with arrows, rows of labels in an infinite loop that pause one at a time and show a tooltip on hover, FAQs loaded from the CMS with a character for each product that animates on hover and on click, and a contact form with buttons that start the message from the reason chosen. The store page is built with code instead of the default Wix Stores component, to achieve a custom design: it displays the app's products and connects to its regular purchase flow.",
+        highlights: [
+          'Horizontal scroll with infinite loop',
+          'Store page built with code',
+          'Custom-made animations and effects'
+        ],
+        links: {
+          site: 'Visit the Site'
+        }
+      },
       portfolio: {
         title: 'Portfolio',
         shortDescription: 'Personal site built in React',
