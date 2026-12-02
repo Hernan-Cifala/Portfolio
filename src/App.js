@@ -1,5 +1,5 @@
 // src/App.js
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -12,8 +12,38 @@ import Contact from './components/Contact';
 import { LanguageProvider, useLanguage } from './i18n';
 import './App.css';  // Imported globally in App.js
 
+// The sections only exist once React renders them, after the browser has already
+// tried to jump to the #fragment in the address and found nothing. So the jump
+// is redone here, and again on load, because images above the target can push
+// it down while they arrive. A visitor who starts scrolling first keeps control.
+// 'instant' and not 'auto': the CSS asks for smooth scrolling, and an animated
+// trip down the whole page on arrival is not what a link should do.
+function useJumpToFragment() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    const jump = () => {
+      const target = document.getElementById(id);
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    };
+    jump();
+    if (document.readyState === 'complete') return undefined;
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    const stop = () => {
+      window.removeEventListener('load', jump);
+      userEvents.forEach((type) => window.removeEventListener(type, stop));
+    };
+    window.addEventListener('load', jump, { once: true });
+    userEvents.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    return stop;
+  }, []);
+}
+
 function Page() {
   const { t } = useLanguage();
+  useJumpToFragment();
   return (
     <div>
       {/* First focusable element in the DOM on purpose: it lets keyboard users

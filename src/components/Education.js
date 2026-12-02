@@ -86,7 +86,7 @@ const credentials = [
   },
   {
     id: 'makeIntermediate',
-    title: 'Make Academy: Intermediate',
+    title: 'Make Intermediate',
     issuer: 'Make',
     year: '2025',
     badge: 'images/badges/Make Intermediate Badge.png',
@@ -167,7 +167,7 @@ const credentials = [
   {
     id: 'unityExpert',
     title: 'Experto Universitario en Programación de Video Juegos con Unity',
-    issuer: 'UTN',
+    issuer: 'UTN FRBA',
     year: '2022',
     img: 'images/Unity Experto Universitario Certificate.jpg',
     w: 1754,
@@ -176,7 +176,7 @@ const credentials = [
   {
     id: 'unityIntro',
     title: 'Programación de Video Juegos con Unity: Nivel Inicial',
-    issuer: 'UTN',
+    issuer: 'UTN FRBA',
     year: '2022',
     img: 'images/Unity Nivel Inicial Certificate.jpg',
     w: 1754,

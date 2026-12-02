@@ -127,7 +127,7 @@ const es = {
         shortDescription: 'Sitio personal hecho en React',
         description: 'El sitio en el que estás. Es el mejor lugar para ver mi crecimiento a lo largo de los años.',
         highlights: [
-          'En línea desde noviembre de 2024',
+          'En línea desde octubre de 2024',
           'Rediseñado con Claude Code',
           'Publicado en GitHub Pages'
         ],

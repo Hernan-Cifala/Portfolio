@@ -135,7 +135,7 @@ const en = {
         shortDescription: 'Personal site built in React',
         description: "The site you're on. It's the best place to see my growth over the years.",
         highlights: [
-          'Online since November 2024',
+          'Online since October 2024',
           'Redesigned with Claude Code',
           'Deployed on GitHub Pages'
         ],
